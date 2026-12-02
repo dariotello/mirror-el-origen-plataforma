@@ -1,0 +1,234 @@
+{
+ "id": "calculadora_cientifica",
+ "nombre": "🧮 Calculadora científica",
+ "version": "1.0",
+ "description": "Calculadora científica: sen, cos, tan y sus inversas, log, ln, raíz, potencias, π, e, factorial, en grados o radianes. Las cuentas las hace el código.",
+ "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|quiero|necesito|dame|pas[aá]me|mostr[aá]me)\\s+(?:una\\s+|la\\s+|tu\\s+)?calculadora\\s+(?:cient[ií]fica|con\\s+(?:funciones|seno|senos|logaritmos?|trigonometr[ií]a))\\s*[.!?]*\\s*$",
+ "atomos": [
+  "superficie",
+  "campo",
+  "boton",
+  "texto",
+  "calcular",
+  "teclado",
+  "interruptor"
+ ],
+ "pantalla": [
+  {
+   "id": "modo",
+   "atomo": "interruptor",
+   "props": {
+    "rotulo": "ángulos",
+    "opciones": [
+     {
+      "ver": "DEG",
+      "valor": "#deg"
+     },
+     {
+      "ver": "RAD",
+      "valor": "#rad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cuenta",
+   "atomo": "campo",
+   "props": {
+    "placeholder": "Ej.: sen(30) + log(1000) o (3+4)*2"
+   }
+  },
+  {
+   "id": "igual",
+   "atomo": "boton",
+   "props": {
+    "texto": "="
+   }
+  },
+  {
+   "id": "teclas",
+   "atomo": "teclado",
+   "props": {
+    "columnas": 5,
+    "teclas": [
+     {
+      "ver": "sen",
+      "pone": "sen("
+     },
+     {
+      "ver": "cos",
+      "pone": "cos("
+     },
+     {
+      "ver": "tan",
+      "pone": "tan("
+     },
+     {
+      "ver": "log",
+      "pone": "log("
+     },
+     {
+      "ver": "ln",
+      "pone": "ln("
+     },
+     {
+      "ver": "sen⁻¹",
+      "pone": "asen("
+     },
+     {
+      "ver": "cos⁻¹",
+      "pone": "acos("
+     },
+     {
+      "ver": "tan⁻¹",
+      "pone": "atan("
+     },
+     {
+      "ver": "√",
+      "pone": "√("
+     },
+     {
+      "ver": "xʸ",
+      "pone": "^"
+     },
+     {
+      "ver": "π",
+      "pone": "π"
+     },
+     {
+      "ver": "e",
+      "pone": "e"
+     },
+     {
+      "ver": "n!",
+      "pone": "!"
+     },
+     {
+      "ver": "(",
+      "pone": "("
+     },
+     {
+      "ver": ")",
+      "pone": ")"
+     },
+     {
+      "ver": "7",
+      "pone": "7"
+     },
+     {
+      "ver": "8",
+      "pone": "8"
+     },
+     {
+      "ver": "9",
+      "pone": "9"
+     },
+     {
+      "ver": "÷",
+      "pone": "÷"
+     },
+     {
+      "ver": "⌫",
+      "pone": "⌫"
+     },
+     {
+      "ver": "4",
+      "pone": "4"
+     },
+     {
+      "ver": "5",
+      "pone": "5"
+     },
+     {
+      "ver": "6",
+      "pone": "6"
+     },
+     {
+      "ver": "×",
+      "pone": "×"
+     },
+     {
+      "ver": "C",
+      "pone": "C"
+     },
+     {
+      "ver": "1",
+      "pone": "1"
+     },
+     {
+      "ver": "2",
+      "pone": "2"
+     },
+     {
+      "ver": "3",
+      "pone": "3"
+     },
+     {
+      "ver": "−",
+      "pone": "-"
+     },
+     {
+      "ver": "%",
+      "pone": "%"
+     },
+     {
+      "ver": "0",
+      "pone": "0"
+     },
+     {
+      "ver": ",",
+      "pone": ","
+     },
+     {
+      "ver": "°",
+      "pone": "°"
+     },
+     {
+      "ver": "+",
+      "pone": "+"
+     },
+     {
+      "ver": "|x|",
+      "pone": "abs("
+     }
+    ]
+   }
+  },
+  {
+   "id": "res",
+   "atomo": "texto",
+   "props": {
+    "texto": ""
+   }
+  }
+ ],
+ "enlaces": [
+  {
+   "cuando": "teclas.tecla",
+   "tomar": "teclas",
+   "entregar_a": "cuenta",
+   "metodo": "agregar"
+  },
+  {
+   "cuando": "igual.toca",
+   "tomar": "cuenta",
+   "pasar_por": "calcular",
+   "entregar_a": "res",
+   "metodo": "poner"
+  },
+  {
+   "cuando": "cuenta.enter",
+   "tomar": "cuenta",
+   "pasar_por": "calcular",
+   "entregar_a": "res",
+   "metodo": "poner"
+  },
+  {
+   "cuando": "modo.cambia",
+   "tomar": "modo",
+   "pasar_por": "calcular",
+   "entregar_a": "res",
+   "metodo": "poner"
+  }
+ ]
+}

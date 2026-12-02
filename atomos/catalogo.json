@@ -49,10 +49,10 @@
    "id": "calcular",
    "nombre": "Calcular (átomo lógico)",
    "name": "calcular",
-   "description": "Resuelve una cuenta (+ − × ÷ ^ % y paréntesis) con el código, sin el modelo y sin eval.",
+   "description": "Resuelve una cuenta con el código, sin el modelo y sin eval: + − × ÷ ^ % !, paréntesis, π y e, sen/cos/tan y sus inversas, log, ln, raíz y abs; ángulos en DEG o RAD.",
    "tipo": "átomo",
    "clase": "lógica",
-   "version": "1.0",
+   "version": "1.1",
    "estado": "despierto",
    "dormible": false,
    "eventos": [],
@@ -60,20 +60,22 @@
     "ejecutar"
    ],
    "limites": [
-    "Solo aritmética: no funciones (seno, raíz) ni unidades, todavía."
+    "Sin unidades ni variables, todavía (graficar una función es otro átomo).",
+    "Ángulos en DEG de fábrica; «#rad» / «#deg» cambian el modo; 30° fuerza grados.",
+    "Redondea a 10 decimales."
    ],
    "archivo": "calcular.js",
-   "huella": "215a0f42c8a88241b806577c8236de0c",
-   "bytes": 2914
+   "huella": "9383241a0a0c03b9defe6ab1c9e76bcd",
+   "bytes": 6578
   },
   {
    "id": "campo",
    "nombre": "Campo (átomo de pantalla)",
    "name": "campo",
-   "description": "Una línea para escribir. Evento «enter»; métodos valor, poner y limpiar.",
+   "description": "Una línea para escribir. Evento «enter»; métodos valor, poner, limpiar y agregar (suma texto al final; «⌫» borra uno, «C» limpia).",
    "tipo": "átomo",
    "clase": "pantalla",
-   "version": "1.0",
+   "version": "1.1",
    "estado": "despierto",
    "dormible": false,
    "eventos": [
@@ -82,14 +84,15 @@
    "metodos": [
     "valor",
     "poner",
-    "limpiar"
+    "limpiar",
+    "agregar"
    ],
    "limites": [
     "Una sola línea."
    ],
    "archivo": "campo.js",
-   "huella": "fd830442186654273688427a8016b3c5",
-   "bytes": 1663
+   "huella": "e4c0ae30a03295aa552887a499a3b27c",
+   "bytes": 1911
   },
   {
    "id": "dato_agenda",
@@ -114,6 +117,29 @@
    "se_ensambla_en": "manos",
    "pista": "e-?mail|mail|correo|whats?app|wasap|wsp|n[uú]mero|tel[eé]fono|celu|m[oó]vil|direcci[oó]n|domicilio|d[oó]nde\\s+vive|agenda|contactos?",
    "aviso_si": "(?:me\\s+pas[aá]s|pas[aá]me|me\\s+das|dame|dec[ií]me|cu[aá]l\\s+es|ten[eé]s)\\b.*\\b(?:mail|correo|whats?app|n[uú]mero|tel[eé]fono|celu|direcci[oó]n)\\b|(?:ten[eé]s|est[aá]|fij[aá]te|busc[aá]\\w*)\\s+en\\s+(?:la\\s+|mi\\s+|mis\\s+|tu\\s+|tus\\s+|los\\s+)?(?:agenda|contactos)"
+  },
+  {
+   "id": "interruptor",
+   "nombre": "Interruptor (átomo de pantalla)",
+   "name": "interruptor",
+   "description": "Un botón que alterna entre opciones (DEG ⇄ RAD). Evento «cambia»; método valor.",
+   "tipo": "átomo",
+   "clase": "pantalla",
+   "version": "1.0",
+   "estado": "despierto",
+   "dormible": false,
+   "eventos": [
+    "cambia"
+   ],
+   "metodos": [
+    "valor"
+   ],
+   "limites": [
+    "Hasta 6 opciones."
+   ],
+   "archivo": "interruptor.js",
+   "huella": "2daf7c83a5d2052881eca5d45afac8b4",
+   "bytes": 1895
   },
   {
    "id": "lista",
@@ -181,6 +207,29 @@
    "rol": "superficie"
   },
   {
+   "id": "teclado",
+   "nombre": "Teclado (átomo de pantalla)",
+   "name": "teclado",
+   "description": "Una grilla de teclas que define la receta. Evento «tecla»; método valor (lo que pone la última tecla).",
+   "tipo": "átomo",
+   "clase": "pantalla",
+   "version": "1.0",
+   "estado": "despierto",
+   "dormible": false,
+   "eventos": [
+    "tecla"
+   ],
+   "metodos": [
+    "valor"
+   ],
+   "limites": [
+    "Hasta 60 teclas y 8 columnas."
+   ],
+   "archivo": "teclado.js",
+   "huella": "d1accc36494cebf4e247fcc1fa635091",
+   "bytes": 2202
+  },
+  {
    "id": "texto",
    "nombre": "Texto (átomo de pantalla)",
    "name": "texto",
@@ -218,6 +267,24 @@
    ],
    "archivo": "recetas/calculadora.json",
    "huella": "04108753575512dbb7f4f842a01334de"
+  },
+  {
+   "id": "calculadora_cientifica",
+   "nombre": "🧮 Calculadora científica",
+   "description": "Calculadora científica: sen, cos, tan y sus inversas, log, ln, raíz, potencias, π, e, factorial, en grados o radianes. Las cuentas las hace el código.",
+   "version": "1.0",
+   "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|quiero|necesito|dame|pas[aá]me|mostr[aá]me)\\s+(?:una\\s+|la\\s+|tu\\s+)?calculadora\\s+(?:cient[ií]fica|con\\s+(?:funciones|seno|senos|logaritmos?|trigonometr[ií]a))\\s*[.!?]*\\s*$",
+   "atomos": [
+    "superficie",
+    "campo",
+    "boton",
+    "texto",
+    "calcular",
+    "teclado",
+    "interruptor"
+   ],
+   "archivo": "recetas/calculadora_cientifica.json",
+   "huella": "8d545f3f9b14e62e471f56ccbeccaa2b"
   },
   {
    "id": "lista",

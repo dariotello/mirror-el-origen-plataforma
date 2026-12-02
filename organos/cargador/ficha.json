@@ -4,7 +4,7 @@
   "nombre": "Cargador de la nube",
   "tipo": "órgano",
   "se_ensambla_en": "núcleo",
-  "version": "1.0",
+  "version": "1.1",
   "proposito": "Que la app arranque sin piezas y opere en la nube: traer, usar y soltar átomos; armar y desarmar herramientas desde recetas.",
   "disparadores": [
     "un pedido que coincide con la pista de un átomo de las manos («¿me pasás el mail de Laura?»)",
@@ -43,7 +43,7 @@
   },
   "limites": [
     "Necesita red para traer una pieza: sin red lo dice.",
-    "Una herramienta por vez."
+    "Una herramienta por vez si se piden por separado; pedidas en un mismo mensaje, quedan todas armadas (los átomos compartidos se sueltan cuando ninguna los usa)."
   ],
   "banco": [
     "pruebas/bancos/TEST_nube.js",

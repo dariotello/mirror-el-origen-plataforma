@@ -2,17 +2,18 @@
   "name": "campo",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.0",
+  "version": "1.1",
   "estado": "despierto",
   "codigo": "nube/atomos/campo/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_nube.js",
-    "pruebas/navegador/t_1123.js"
+    "pruebas/navegador/t_1123.js",
+    "pruebas/navegador/t_1201.js"
   ],
   "nombre": "Campo (átomo de pantalla)",
   "clase": "pantalla",
-  "description": "Una línea para escribir. Evento «enter»; métodos valor, poner y limpiar.",
+  "description": "Una línea para escribir. Evento «enter»; métodos valor, poner, limpiar y agregar (suma texto al final; «⌫» borra uno, «C» limpia).",
   "proposito": "Que el usuario escriba algo dentro de una herramienta (una cuenta, un ítem, un nombre).",
   "disparadores": [
     "recetas que necesitan que el usuario escriba"
@@ -46,6 +47,7 @@
   "metodos": [
     "valor",
     "poner",
-    "limpiar"
+    "limpiar",
+    "agregar"
   ]
 }

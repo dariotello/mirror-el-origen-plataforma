@@ -2,20 +2,21 @@
   "name": "calcular",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.0",
+  "version": "1.1",
   "estado": "despierto",
   "codigo": "nube/atomos/calcular/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_nube.js",
-    "pruebas/navegador/t_1123.js"
+    "pruebas/navegador/t_1123.js",
+    "pruebas/navegador/t_1201.js"
   ],
   "nombre": "Calcular (átomo lógico)",
   "clase": "lógica",
-  "description": "Resuelve una cuenta (+ − × ÷ ^ % y paréntesis) con el código, sin el modelo y sin eval.",
-  "proposito": "Que las cuentas las haga el código, exactas, y que si no se entienden se diga.",
+  "description": "Resuelve una cuenta con el código, sin el modelo y sin eval: + − × ÷ ^ % !, paréntesis, π y e, sen/cos/tan y sus inversas, log, ln, raíz y abs; ángulos en DEG o RAD.",
+  "proposito": "Que las cuentas las haga el código, exactas —también las de una calculadora científica—, y que si no se entienden o no existen (tan 90°, log de un negativo) se diga.",
   "disparadores": [
-    "recetas que calculan (la 🧮 calculadora)"
+    "recetas que calculan (la 🧮 calculadora y la 🧮 calculadora científica)"
   ],
   "entradas": [
     "la cuenta escrita"
@@ -36,7 +37,9 @@
     ]
   },
   "limites": [
-    "Solo aritmética: no funciones (seno, raíz) ni unidades, todavía."
+    "Sin unidades ni variables, todavía (graficar una función es otro átomo).",
+    "Ángulos en DEG de fábrica; «#rad» / «#deg» cambian el modo; 30° fuerza grados.",
+    "Redondea a 10 decimales."
   ],
   "eventos": [],
   "metodos": [

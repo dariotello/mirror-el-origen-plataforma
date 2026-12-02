@@ -1,9 +1,9 @@
-/* ☁ ÁTOMO DE LA NUBE «campo» v1.0 — GENERADO por armar.js desde nube/atomos/campo/codigo.js. NO SE EDITA A MANO.
+/* ☁ ÁTOMO DE LA NUBE «campo» v1.1 — GENERADO por armar.js desde nube/atomos/campo/codigo.js. NO SE EDITA A MANO.
    Lo trae el cargador del núcleo (organos/cargador) cuando un pedido lo necesita, y lo suelta al terminar. */
 (function(){
 var fabrica = function(){
 /* ☁ ÁTOMO DE PANTALLA «campo» (v40-nube, 23/11/2026) — una línea para escribir. Compartido: la calculadora lo usa para la
-   cuenta y la lista para cada ítem. Evento «enter»; métodos valor / poner / limpiar. */
+   cuenta y la lista para cada ítem. Evento «enter»; métodos valor / poner / limpiar / agregar (01/12: lo usa el teclado). */
 return {
   crear: function(props){
     props = props || {};
@@ -17,11 +17,12 @@ return {
       on: function(ev, fn){ if (oyentes[ev]) oyentes[ev].push(fn); },
       valor: function(){ return nodo.value; },
       poner: function(v){ nodo.value = v == null ? '' : String(v); },
-      limpiar: function(){ nodo.value = ''; try { nodo.focus(); } catch(e){} }
+      limpiar: function(){ nodo.value = ''; try { nodo.focus(); } catch(e){} },
+      agregar: function(v){ v = v == null ? '' : String(v); if (v === '⌫') nodo.value = nodo.value.slice(0, -1); else if (v === 'C') nodo.value = ''; else nodo.value += v; } // v40-ordenes: lo usa el teclado
     };
   }
 };
 };
-if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("campo", "1.0", fabrica);
+if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("campo", "1.1", fabrica);
 else if (typeof module !== 'undefined' && module.exports) module.exports = fabrica;
 })();
