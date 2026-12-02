@@ -2972,6 +2972,7 @@ function setMode(m) {
 }
 
 function addMsg(role, text, style, imgUrl) {
+  if (role === 'user' && typeof ordenesCallarUsuario === 'function' && ordenesCallarUsuario(text)) return; // v40-ordenes: el mensaje con varias órdenes se muestra UNA vez
   // v0.7: registro paralelo limpio para el informe descargable.
   if (typeof informeLog !== 'undefined') {
     informeLog.push({ role, text: String(text), style: style||'', ts: new Date().toISOString() });

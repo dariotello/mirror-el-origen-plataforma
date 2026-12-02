@@ -55,6 +55,27 @@ const calc = fab('calcular')();
 [['(3+4)*2', '= 14'], ['2^10', '= 1024'], ['10/4', '= 2,5'], ['3,5+1,5', '= 5'], ['50%*200', '= 100'], ['-3*-3', '= 9'], ['0,1+0,2', '= 0,3'], ['7 × 6', '= 42'], ['9 ÷ 3', '= 3']]
   .forEach(([q, e]) => { const v = calc.ejecutar(q); t('«' + q + '» ' + e, v === e, v); });
 ['1/0', '2+', '((2)', 'alert(1)', 'process.exit()', ''].forEach(q => { const v = calc.ejecutar(q); t('control: «' + q + '» → no adivina', /^No entiendo esa cuenta/.test(v), v); });
+/* v40-ordenes (01/12/2026) — Darío (23/11): «…QUE TE OPCIÓN SENO, COSENO, TANGENETE, LOG, FUNCIONES, COMO SON LAS CALCULADORAS
+   CIENTÍFICAS, QUIERO HERRAMIENTAS PODEROSAS.» La compuerta de su auditoría, en el MISMO átomo de la nube (el index no crece). */
+console.log('\n━━━ D2 · «calcular» científico: la compuerta del 23/11 ━━━');
+const sci = fab('calcular')();
+[['sen(30)', '= 0,5'], ['sin(30)', '= 0,5'], ['log(1000)', '= 3'], ['ln(e)', '= 1'], ['√2', '= 1,4142135624'], ['5!', '= 120'], ['cos(90)', '= 0'], ['tan(45)', '= 1'],
+ ['asen(0,5)', '= 30'], ['2^10', '= 1024'], ['2π', '= 6,2831853072'], ['3(4+1)', '= 15'], ['raiz(16)+abs(-2)', '= 6'], ['23x25', '= 575'], ['2,3 + 3,4 x 5,5', '= 21']]
+  .forEach(([q, e]) => { const v = sci.ejecutar(q); t('DEG: «' + q + '» ' + e, v === e, v); });
+t('tan(90°) → «no está definida», sin inventar un número', /no está definida/.test(sci.ejecutar('tan(90)')) && !/=/.test(sci.ejecutar('tan(90)')), sci.ejecutar('tan(90)'));
+t('cambio a RAD → lo dice', /radianes/.test(sci.ejecutar('#rad')));
+t('RAD: «cos(π)» = −1', sci.ejecutar('cos(π)') === '= −1', sci.ejecutar('cos(π)'));
+t('RAD: «sen(30°)» = 0,5 (el ° fuerza grados)', sci.ejecutar('sen(30°)') === '= 0,5', sci.ejecutar('sen(30°)'));
+t('vuelta a DEG', /grados/.test(sci.ejecutar('#deg')) && sci.ejecutar('sen(30)') === '= 0,5');
+['log(-1)', 'asen(2)', 'raiz(-4)', '(-3)!', '2,5!', 'sen', 'alert(1)', 'constructor', 'e()'].forEach(q => { const v = sci.ejecutar(q); t('control científico: «' + q + '» → no adivina', /^No entiendo esa cuenta/.test(v), v); });
+const RS = cat.recetas.find(r => r.id === 'calculadora_cientifica');
+t('receta «🧮 Calculadora científica» en el catálogo', !!RS);
+if (RS){ const pide = new RegExp(RS.pide, 'i');
+  t('  la piden: «armame una calculadora científica», «quiero una calculadora con funciones»', pide.test('armame una calculadora científica') && pide.test('quiero una calculadora con funciones'));
+  t('  control: «armame una calculadora» sigue siendo la común; «¿cuánto sale una calculadora científica?» no arma nada', !pide.test('armame una calculadora') && new RegExp(RC.pide, 'i').test('armame una calculadora') && !pide.test('¿cuánto sale una calculadora científica?'));
+  const rs = JSON.parse(fs.readFileSync(path.join(N, RS.archivo), 'utf8'));
+  t('  reusa los átomos de la calculadora común y suma teclado e interruptor (genéricos)', ['superficie', 'campo', 'boton', 'texto', 'calcular', 'teclado', 'interruptor'].every(a => rs.atomos.indexOf(a) >= 0));
+  t('  el armador la valida sin fallas', armador.validar(rs, cat).length === 0, armador.validar(rs, cat)); }
 console.log('\n━━━ E · los átomos de las manos que viven en la nube ━━━');
 const ag = cat.atomos.find(a => a.id === 'dato_agenda'), pl = cat.atomos.find(a => a.id === 'plantillas_tramite');
 t('Dato de agenda: en la nube, se ensambla en manos, dormible, con pista y aviso', ag && ag.se_ensambla_en === 'manos' && ag.dormible === true && ag.pista && ag.aviso_si);

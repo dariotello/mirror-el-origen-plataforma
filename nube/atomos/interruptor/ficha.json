@@ -1,0 +1,49 @@
+{
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_nube.js",
+    "pruebas/navegador/t_1201.js"
+  ],
+  "clase": "pantalla",
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "name": "interruptor",
+  "codigo": "nube/atomos/interruptor/codigo.js",
+  "nombre": "Interruptor (átomo de pantalla)",
+  "description": "Un botón que alterna entre opciones (DEG ⇄ RAD). Evento «cambia»; método valor.",
+  "proposito": "Que una herramienta tenga modos (grados o radianes, °C o °F) sin código nuevo: las opciones las dice la receta.",
+  "disparadores": [
+    "recetas con modos (la 🧮 calculadora científica: DEG ⇄ RAD)"
+  ],
+  "entradas": [
+    "las opciones y un rótulo"
+  ],
+  "salidas": [
+    "la opción elegida, cuando otro átomo la pide"
+  ],
+  "limites": [
+    "Hasta 6 opciones."
+  ],
+  "eventos": [
+    "cambia"
+  ],
+  "metodos": [
+    "valor"
+  ]
+}

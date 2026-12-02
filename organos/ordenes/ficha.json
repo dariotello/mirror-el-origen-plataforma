@@ -1,0 +1,52 @@
+{
+  "name": "divisor-de-ordenes",
+  "description": "Corta un mensaje con varias órdenes y manda cada una por su camino (herramienta de la nube, manos, dato de la app o charla); el modelo no se adjudica lo que hizo la app.",
+  "nombre": "Divisor de órdenes",
+  "tipo": "órgano",
+  "se_ensambla_en": "núcleo",
+  "version": "1.0",
+  "proposito": "Que un mensaje con varias órdenes («Me pasás el mail de Laura? armame una calculadora, armame una lista de tareas, DORMÍ PIEZA AGENDA,¿qué piezas tenés?») se cumpla entero y en orden, sin que el modelo invente lo que no hizo.",
+  "disparadores": [
+    "un mensaje con dos o más partes (separadas por ¿ ? ! ; , o «y armame…») donde al menos una es una orden de la app",
+    "toda respuesta del modelo en el espejo pasa por su guardia de salida"
+  ],
+  "entradas": [
+    "el pedido tal cual",
+    "el catálogo de la nube (recetas y átomos de las manos)",
+    "las reglas de las manos y los datos de la app (HECHOS)"
+  ],
+  "salidas": [
+    "una respuesta por cada orden, en el orden en que se pidieron",
+    "las herramientas pedidas juntas, armadas juntas",
+    "lo que es charla, al modelo, sin las órdenes ya hechas"
+  ],
+  "herramientas": [
+    "nubeHerramienta / nubePrepararManos / nubeSoltarManos (cargador)",
+    "actuaInterceptar (manos)",
+    "hechosDeLaApp / responderHechosFijo (núcleo)"
+  ],
+  "permisos": {
+    "lee": [
+      "el pedido",
+      "los nombres de la agenda (solo para no dejar que el modelo niegue un contacto que existe)"
+    ],
+    "escribe": [],
+    "propone": [],
+    "nunca": [
+      "cortar un mensaje que entero ya es una orden de la app",
+      "dejar que el modelo diga que armó una herramienta",
+      "dejar que el modelo niegue un dato de un contacto que está en la agenda"
+    ]
+  },
+  "limites": [
+    "Solo modo espejo.",
+    "Hasta 8 partes y 420 caracteres: más largo es charla.",
+    "La coma entre números no corta («2,3 + 3,4»)."
+  ],
+  "banco": [
+    "pruebas/navegador/t_1201.js"
+  ],
+  "estado": "despierto",
+  "codigo": "organos/ordenes/codigo.js",
+  "dormible": false
+}

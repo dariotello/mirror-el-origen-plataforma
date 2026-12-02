@@ -54,6 +54,10 @@
       "ancla": "/* ══════════ v40-nube (23/11/2026) — EL CARGADOR DE LA NUBE"
     },
     {
+      "archivo": "organos/ordenes/codigo.js",
+      "ancla": "/* ══════════ v40-ordenes (01/12/2026) — VARIAS ÓRDENES EN UN MENSAJE"
+    },
+    {
       "archivo": "nucleo/motor_3.js",
       "ancla": "/* v39-modelfijo (20/09/2026) — RESPUESTA DETERMINÍSTICA"
     },

@@ -58,3 +58,9 @@ organos/cargador/      ← el único que queda en el index: lee el catálogo, tr
 - **Sumar una herramienta nueva = una receta nueva** (y, si hace falta, un átomo nuevo con ficha y banco). El index no se toca.
 - `node armar.js` publica `atomos/` y `node armar.js --verificar` da rojo si lo publicado no es exactamente lo que arman las fuentes.
 - Sin red: lo dice de frente. El catálogo (solo fichas, unos KB) queda en el dispositivo como respaldo para poder avisar.
+
+### 🧩 Varias órdenes en un mensaje (01/12/2026 · build 2026-12-01.1)
+- `organos/ordenes/` (con ficha): corta el mensaje en órdenes; cada una va por su camino (herramienta de la nube · manos con su átomo · dato de la app) **en orden**; solo la charla que sobra va al modelo. Si el mensaje entero ya es una orden, no lo corta.
+- Guardia de salida, siempre en el espejo: el modelo no puede decir que armó una herramienta ni negar un contacto que está en la agenda.
+- Varias herramientas a la vez cuando se piden en el mismo mensaje; los átomos compartidos se sueltan cuando ninguna herramienta viva los usa. Pedidas por separado, una reemplaza a la otra (como antes).
+- 🧮 Calculadora científica = receta `calculadora_cientifica` + `calcular` 1.1 (funciones, DEG/RAD) + dos átomos de pantalla genéricos nuevos, `teclado` e `interruptor`. El index no creció por ella.

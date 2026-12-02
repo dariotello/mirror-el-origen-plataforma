@@ -3,7 +3,7 @@
    USUARIO NO LO NECESITA MÁS SE DESENSAMBLA…». El index arranca SIN piezas: los átomos y las recetas viven en atomos/
    (los publica armar.js). Un dato de agenda: se trae el átomo, contesta y se suelta al fin del turno. Una herramienta:
    se trae el átomo «armador», que valida la receta y la arma; «✕ desarmar» suelta todo. Sin red: se dice de frente. */
-const ATOMOS_NUBE = { base: 'atomos/', catalogo: null, estadoCatalogo: 'sin leer', cargados: {}, fabricas: {}, registro: [], herramienta: null, _leyendo: null };
+const ATOMOS_NUBE = { base: 'atomos/', catalogo: null, estadoCatalogo: 'sin leer', cargados: {}, fabricas: {}, registro: [], herramientas: [], _leyendo: null };
 window.__atomoNubeLlega = function(id, v, fab){ if (typeof fab === 'function') ATOMOS_NUBE.fabricas[id] = fab; };
 function _nubeTope(p, ms){ let t; return Promise.race([p, new Promise(function(_, no){ t = setTimeout(function(){ no(new Error('tardó demasiado')); }, ms); })]).finally(function(){ clearTimeout(t); }); }
 function nubeCatalogo(){
@@ -70,28 +70,34 @@ async function nubePrepararManos(text){
     }
   } catch(e){ try { regError('nube:preparar', e); } catch(_){ } }
 }
-function nubeSoltarManos(){ const h = ATOMOS_NUBE.herramienta; Object.keys(ATOMOS_NUBE.cargados).forEach(function(id){ if (!h || h.atomos.indexOf(id) < 0) nubeSoltar(id); }); }
+// v40-ordenes (01/12): puede haber VARIAS herramientas armadas a la vez (pedidas en un mismo mensaje). Un átomo se suelta solo
+// cuando ninguna herramienta viva lo usa (superficie, campo y botón son compartidos).
+function _nubeEnUso(id){ return ATOMOS_NUBE.herramientas.some(function(h){ return h.atomos.indexOf(id) >= 0; }); }
+function nubeSoltarManos(){ Object.keys(ATOMOS_NUBE.cargados).forEach(function(id){ if (!_nubeEnUso(id)) nubeSoltar(id); }); }
 // lo que sobra de un mensaje doble («dormí la pieza de agenda, ¿me pasás el mail de Laura?»): lo prueban las reglas en fila
-function nubeResolverResto(resto){ for (const c of ACTUA_CMDS){ if (c.nucleo === 'piezas') continue; const m = c.re.exec(resto); if (m) return c.run(m); } return null; }
+function nubeResolverResto(resto){ for (const c of ACTUA_CMDS){ if (c.nucleo === 'piezas' || !c.re) continue; const m = c.re.exec(resto); if (m) return c.run(m); } return null; }
 // las herramientas: el ARMADOR también vive en la nube; se trae solo cuando piden una
-function nubeDesarmar(){ const h = ATOMOS_NUBE.herramienta; if (!h) return null; ATOMOS_NUBE.herramienta = null; h.nodo.remove(); h.atomos.forEach(nubeSoltar); return h; }
+function nubeDesarmarUna(h){ const H = ATOMOS_NUBE.herramientas, i = H.indexOf(h); if (i < 0) return null; H.splice(i, 1); h.nodo.remove(); h.atomos.forEach(function(id){ if (!_nubeEnUso(id)) nubeSoltar(id); }); return h; }
+function nubeDesarmar(){ const H = ATOMOS_NUBE.herramientas.slice(); H.forEach(nubeDesarmarUna); return H.length ? H[H.length - 1] : null; }
 function _nubeChau(h){ return '🧹 Desarmé «' + h.nombre + '»: solté ' + h.atomos.length + ' átomos y liberé la memoria.'; }
 const NUBE_CERRAR_RE = /^\s*(?:cerr[aá]|desarm[aá]|sac[aá]|quit[aá])(?:la|lo)?\s+(?:la\s+|el\s+)?(?:calculadora|lista(?:\s+de\s+\w+)?|herramienta)\s*[.!?]*\s*$/i;
-async function nubeHerramienta(text){
+function _nubeCerrarCual(t){ const H = ATOMOS_NUBE.herramientas; if (/calculadora/i.test(t)) return H.filter(function(h){ return h.id === 'calculadora'; }); if (/lista/i.test(t)) return H.filter(function(h){ return h.id === 'lista'; }); return H.slice(); }
+async function nubeHerramienta(text, opc){
   if (typeof mode !== 'undefined' && mode !== 'mirror') return false;
-  const t = String(text || '').trim(), cierra = NUBE_CERRAR_RE.test(t);
+  const t = String(text || '').trim(), cierra = NUBE_CERRAR_RE.test(t), sumar = !!(opc && opc.sumar);
   let rf = null, resp, h;
   if (!cierra){ if (!t || t.length > 90) return false; const cat = await nubeCatalogo(); rf = cat && (cat.recetas || []).find(function(x){ return new RegExp(x.pide, 'i').test(t); }); if (!rf) return false; }
   addMsg('user', t);
-  if (cierra){ h = nubeDesarmar(); resp = h ? _nubeChau(h) : 'No tengo ninguna herramienta armada ahora.'; h = null; }
+  if (cierra){ const cuales = _nubeCerrarCual(t); cuales.forEach(nubeDesarmarUna); resp = cuales.length ? cuales.map(_nubeChau).join('\n') : 'No tengo ninguna herramienta armada ahora.'; h = null; }
   else try {
-    nubeDesarmar();
+    // sola, una por vez (la nueva reemplaza a la anterior); pedidas juntas en un mensaje, quedan todas (sin repetir la misma)
+    if (sumar) ATOMOS_NUBE.herramientas.filter(function(x){ return x.id === rf.id; }).forEach(nubeDesarmarUna); else nubeDesarmar();
     const a = await nubeTraer('armador');
-    h = await a.inst.armar(rf, { base: ATOMOS_NUBE.base, catalogo: ATOMOS_NUBE.catalogo, traer: nubeTraer, soltar: nubeSoltar, cargados: ATOMOS_NUBE.cargados, tope: _nubeTope });
-    h.atomos.push('armador'); ATOMOS_NUBE.herramienta = h;
-    h.alCerrar(function(){ const x = nubeDesarmar(); if (x) addMsg('mirror', _nubeChau(x)); });
+    h = await a.inst.armar(rf, { base: ATOMOS_NUBE.base, catalogo: ATOMOS_NUBE.catalogo, traer: nubeTraer, soltar: function(id){ if (!_nubeEnUso(id)) nubeSoltar(id); }, cargados: ATOMOS_NUBE.cargados, tope: _nubeTope });
+    h.atomos.push('armador'); ATOMOS_NUBE.herramientas.push(h);
+    const hh = h; h.alCerrar(function(){ const x = nubeDesarmarUna(hh); if (x) addMsg('mirror', _nubeChau(x)); });
     resp = '🧩 Te armé «' + h.nombre + '» con ' + (h.atomos.length - 1) + ' átomos de la nube: la tenés acá abajo. Cuando no la necesites, tocá «✕ desarmar».';
-  } catch(e){ h = null; nubeSoltar('armador'); try { regError('nube:armar', e); } catch(_){ } resp = 'Quise armarte «' + rf.nombre + '» con las piezas de la nube y no pude (' + ((e && e.message) || e) + '). No te muestro algo a medias.'; }
+  } catch(e){ h = null; if (!_nubeEnUso('armador')) nubeSoltar('armador'); try { regError('nube:armar', e); } catch(_){ } resp = 'Quise armarte «' + rf.nombre + '» con las piezas de la nube y no pude (' + ((e && e.message) || e) + '). No te muestro algo a medias.'; }
   addMsg('mirror', resp);
   if (h){ const chat = document.getElementById('chat'); chat.appendChild(h.nodo); chat.scrollTop = chat.scrollHeight; }
   try { history.push({ role: 'user', content: t }, { role: 'assistant', content: resp }); hablar(resp); } catch(e){}

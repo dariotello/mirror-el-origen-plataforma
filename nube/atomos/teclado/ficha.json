@@ -1,0 +1,50 @@
+{
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_nube.js",
+    "pruebas/navegador/t_1201.js"
+  ],
+  "clase": "pantalla",
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "name": "teclado",
+  "codigo": "nube/atomos/teclado/codigo.js",
+  "nombre": "Teclado (átomo de pantalla)",
+  "description": "Una grilla de teclas que define la receta. Evento «tecla»; método valor (lo que pone la última tecla).",
+  "proposito": "Dar botonera a cualquier herramienta (funciones de una calculadora científica, un conversor, un tablero) sin código nuevo: las teclas las dice la receta.",
+  "disparadores": [
+    "recetas con botonera (la 🧮 calculadora científica)"
+  ],
+  "entradas": [
+    "las teclas (texto que se ve y texto que pone)",
+    "las columnas"
+  ],
+  "salidas": [
+    "el texto de la última tecla tocada, cuando otro átomo lo pide"
+  ],
+  "limites": [
+    "Hasta 60 teclas y 8 columnas."
+  ],
+  "eventos": [
+    "tecla"
+  ],
+  "metodos": [
+    "valor"
+  ]
+}
