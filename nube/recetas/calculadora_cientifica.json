@@ -1,7 +1,7 @@
 {
   "id": "calculadora_cientifica",
   "nombre": "🧮 Calculadora científica",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Calculadora científica: sen, cos, tan y sus inversas, log, ln, raíz, potencias, π, e, factorial, en grados o radianes. Las cuentas las hace el código.",
   "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|quiero|necesito|dame|pas[aá]me|mostr[aá]me)\\s+(?:una\\s+|la\\s+|tu\\s+)?calculadora\\s+(?:cient[ií]fica|con\\s+(?:funciones|seno|senos|logaritmos?|trigonometr[ií]a))\\s*[.!?]*\\s*$",
   "atomos": [
@@ -46,10 +46,17 @@
       }
     },
     {
+      "id": "res",
+      "atomo": "texto",
+      "props": {
+        "texto": ""
+      }
+    },
+    {
       "id": "teclas",
       "atomo": "teclado",
       "props": {
-        "columnas": 5,
+        "columnas": 7,
         "teclas": [
           {
             "ver": "sen",
@@ -64,14 +71,6 @@
             "pone": "tan("
           },
           {
-            "ver": "log",
-            "pone": "log("
-          },
-          {
-            "ver": "ln",
-            "pone": "ln("
-          },
-          {
             "ver": "sen⁻¹",
             "pone": "asen("
           },
@@ -84,6 +83,18 @@
             "pone": "atan("
           },
           {
+            "ver": "|x|",
+            "pone": "abs("
+          },
+          {
+            "ver": "log",
+            "pone": "log("
+          },
+          {
+            "ver": "ln",
+            "pone": "ln("
+          },
+          {
             "ver": "√",
             "pone": "√("
           },
@@ -92,16 +103,16 @@
             "pone": "^"
           },
           {
+            "ver": "n!",
+            "pone": "!"
+          },
+          {
             "ver": "π",
             "pone": "π"
           },
           {
             "ver": "e",
             "pone": "e"
-          },
-          {
-            "ver": "n!",
-            "pone": "!"
           },
           {
             "ver": "(",
@@ -132,6 +143,14 @@
             "pone": "⌫"
           },
           {
+            "ver": "°",
+            "pone": "°"
+          },
+          {
+            "ver": "%",
+            "pone": "%"
+          },
+          {
             "ver": "4",
             "pone": "4"
           },
@@ -152,6 +171,14 @@
             "pone": "C"
           },
           {
+            "ver": "0",
+            "pone": "0"
+          },
+          {
+            "ver": ",",
+            "pone": ","
+          },
+          {
             "ver": "1",
             "pone": "1"
           },
@@ -168,37 +195,11 @@
             "pone": "-"
           },
           {
-            "ver": "%",
-            "pone": "%"
-          },
-          {
-            "ver": "0",
-            "pone": "0"
-          },
-          {
-            "ver": ",",
-            "pone": ","
-          },
-          {
-            "ver": "°",
-            "pone": "°"
-          },
-          {
             "ver": "+",
             "pone": "+"
-          },
-          {
-            "ver": "|x|",
-            "pone": "abs("
           }
-        ]
-      }
-    },
-    {
-      "id": "res",
-      "atomo": "texto",
-      "props": {
-        "texto": ""
+        ],
+        "compacto": true
       }
     }
   ],
