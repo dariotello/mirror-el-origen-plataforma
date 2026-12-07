@@ -213,7 +213,7 @@
    "description": "Una grilla de teclas que define la receta. Evento «tecla»; método valor (lo que pone la última tecla).",
    "tipo": "átomo",
    "clase": "pantalla",
-   "version": "1.0",
+   "version": "1.1",
    "estado": "despierto",
    "dormible": false,
    "eventos": [
@@ -226,8 +226,8 @@
     "Hasta 60 teclas y 8 columnas."
    ],
    "archivo": "teclado.js",
-   "huella": "d1accc36494cebf4e247fcc1fa635091",
-   "bytes": 2202
+   "huella": "427df5061dcfa2341586218cc9a2b03d",
+   "bytes": 2655
   },
   {
    "id": "texto",
@@ -272,7 +272,7 @@
    "id": "calculadora_cientifica",
    "nombre": "🧮 Calculadora científica",
    "description": "Calculadora científica: sen, cos, tan y sus inversas, log, ln, raíz, potencias, π, e, factorial, en grados o radianes. Las cuentas las hace el código.",
-   "version": "1.0",
+   "version": "1.1",
    "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|quiero|necesito|dame|pas[aá]me|mostr[aá]me)\\s+(?:una\\s+|la\\s+|tu\\s+)?calculadora\\s+(?:cient[ií]fica|con\\s+(?:funciones|seno|senos|logaritmos?|trigonometr[ií]a))\\s*[.!?]*\\s*$",
    "atomos": [
     "superficie",
@@ -284,7 +284,7 @@
     "interruptor"
    ],
    "archivo": "recetas/calculadora_cientifica.json",
-   "huella": "8d545f3f9b14e62e471f56ccbeccaa2b"
+   "huella": "cef0aaf9bf61b8926e2662ae497d1057"
   },
   {
    "id": "lista",
