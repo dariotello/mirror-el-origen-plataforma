@@ -68,7 +68,9 @@ const estado = p => p.evaluate(() => ({ cargados: Object.keys(ATOMOS_NUBE.cargad
     let r = await decir(p, 'por que sos mejopr que las otras versiones?', 2200);
     t('frase EXACTA (con «mejopr»): la contesta la app, sin el modelo', log.length === 0 && /Por qué soy mejor/.test(r), r.slice(0, 300));
     t('  dice que el motor es el mismo y que «más precisa» no se midió', /motor de IA es el mismo/.test(r) && /no lo medimos/.test(r) && /openai\/gpt-oss-120b/.test(r), r.slice(0, 500));
-    t('  y trae la novedad REAL del build (2026-12-01)', /build 2026-12-01/.test(r) && /Varias órdenes en un mensaje/.test(r), r.slice(0, 600));
+    // v50 (15/12): la novedad real del build ahora es la de la v50; se mira contra lo que dice el ARCHIVO (build y 2ª novedad), no una fecha fija
+    { const F = require('fs').readFileSync(process.env.FILE, 'utf8'), B = /const APP_BUILD = '([^']+)'/.exec(F)[1], N2 = JSON.parse(/const APP_NOVEDADES = (\[[^\n]*\]);/.exec(F)[1])[1];
+      t('  y trae la novedad REAL del build (la del archivo)', r.indexOf('build ' + B) >= 0 && r.indexOf(N2.slice(0, 40)) >= 0, r.slice(0, 600)); }
     t('  sin «más rápida y precisa»', !/m[aá]s r[aá]pida y precisa/.test(r));
     r = await decir(p, '¿por qué sos mejor que las versiones anteriores?', 2200);
     t('bien escrita también', log.length === 0 && /Por qué soy mejor/.test(r), r.slice(0, 200));

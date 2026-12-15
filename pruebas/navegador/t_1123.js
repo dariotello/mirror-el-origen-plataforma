@@ -58,7 +58,7 @@ const limpio = e => e.nube && e.cargados.length === 0 && e.reglasNube === 0 && e
     await p.fill('.nube-herramienta input', '(3+4)*2'); await p.click('.nube-herramienta button:not([data-nube])'); await p.waitForTimeout(300);
     t('  la calculadora FUNCIONA: (3+4)*2 → = 14 (la cuenta la hace el código)', /= 14/.test(await p.evaluate(() => document.querySelector('.nube-herramienta').innerText)));
     await p.fill('.nube-herramienta input', '1/0'); await p.press('.nube-herramienta input', 'Enter'); await p.waitForTimeout(300);
-    t('  control: 1/0 → «No entiendo esa cuenta», no adivina', /No entiendo esa cuenta/.test(await p.evaluate(() => document.querySelector('.nube-herramienta').innerText)));
+    t('  control: 1/0 → no adivina (v50: «dividir por cero no está definido»; antes «No entiendo esa cuenta»)', /no está definido|No entiendo esa cuenta/.test(await p.evaluate(() => document.querySelector('.nube-herramienta').innerText)) && !/= \d/.test(await p.evaluate(() => document.querySelector('.nube-herramienta [role="status"]').innerText)));
     const n = h.srv._nube.length;
     r = await decir(p, 'armame una lista de tareas', 2500);
     e = await estado(p);

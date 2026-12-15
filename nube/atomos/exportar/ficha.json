@@ -1,0 +1,48 @@
+{
+  "name": "exportar",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/exportar/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v50.js",
+    "pruebas/navegador/t_1215.js"
+  ],
+  "nombre": "Exportar a la compu (átomo lógico)",
+  "clase": "lógica",
+  "description": "💾 Arma un archivo HTML autocontenido con la herramienta (su receta, sus átomos y el armador) que funciona solo con doble clic, sin internet (CSP sin red). La app no guarda copia.",
+  "proposito": "Que la herramienta armada se pueda llevar a la compu y usar sin la app ni la red.",
+  "disparadores": [
+    "el botón «💾 a mi compu» de una herramienta armada"
+  ],
+  "entradas": [
+    "la receta y el código servido de sus átomos"
+  ],
+  "salidas": [
+    "el texto del archivo HTML y su nombre"
+  ],
+  "herramientas": [
+    "solo el código: no pide nada a la red"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "limites": [
+    "No guarda nada: el archivo se le entrega al navegador para que lo baje.",
+    "Lo escrito en la herramienta no viaja en el archivo (se baja la herramienta vacía)."
+  ],
+  "eventos": [],
+  "metodos": [
+    "html",
+    "nombreArchivo"
+  ],
+  "en_recetas": false
+}

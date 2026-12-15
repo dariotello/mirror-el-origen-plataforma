@@ -54,7 +54,8 @@ console.log('\n━━━ D · el átomo «calcular»: las cuentas las hace el c�
 const calc = fab('calcular')();
 [['(3+4)*2', '= 14'], ['2^10', '= 1024'], ['10/4', '= 2,5'], ['3,5+1,5', '= 5'], ['50%*200', '= 100'], ['-3*-3', '= 9'], ['0,1+0,2', '= 0,3'], ['7 × 6', '= 42'], ['9 ÷ 3', '= 3']]
   .forEach(([q, e]) => { const v = calc.ejecutar(q); t('«' + q + '» ' + e, v === e, v); });
-['1/0', '2+', '((2)', 'alert(1)', 'process.exit()', ''].forEach(q => { const v = calc.ejecutar(q); t('control: «' + q + '» → no adivina', /^No entiendo esa cuenta/.test(v), v); });
+// v50 (15/12): 1/0 se ENTIENDE y no existe → «⚠ dividir por cero no está definido» (orden del 14/12: el «No entiendo» queda para lo ilegible). Sigue sin adivinar.
+['1/0', '2+', '((2)', 'alert(1)', 'process.exit()', ''].forEach(q => { const v = calc.ejecutar(q); t('control: «' + q + '» → no adivina', q === '1/0' ? /^⚠ dividir por cero no está definido/.test(v) && !/=/.test(v) : /^No entiendo esa cuenta/.test(v), v); });
 /* v40-ordenes (01/12/2026) — Darío (23/11): «…QUE TE OPCIÓN SENO, COSENO, TANGENETE, LOG, FUNCIONES, COMO SON LAS CALCULADORAS
    CIENTÍFICAS, QUIERO HERRAMIENTAS PODEROSAS.» La compuerta de su auditoría, en el MISMO átomo de la nube (el index no crece). */
 console.log('\n━━━ D2 · «calcular» científico: la compuerta del 23/11 ━━━');
@@ -67,7 +68,9 @@ t('cambio a RAD → lo dice', /radianes/.test(sci.ejecutar('#rad')));
 t('RAD: «cos(π)» = −1', sci.ejecutar('cos(π)') === '= −1', sci.ejecutar('cos(π)'));
 t('RAD: «sen(30°)» = 0,5 (el ° fuerza grados)', sci.ejecutar('sen(30°)') === '= 0,5', sci.ejecutar('sen(30°)'));
 t('vuelta a DEG', /grados/.test(sci.ejecutar('#deg')) && sci.ejecutar('sen(30)') === '= 0,5');
-['log(-1)', 'asen(2)', 'raiz(-4)', '(-3)!', '2,5!', 'sen', 'alert(1)', 'constructor', 'e()'].forEach(q => { const v = sci.ejecutar(q); t('control científico: «' + q + '» → no adivina', /^No entiendo esa cuenta/.test(v), v); });
+// v50 (15/12): los INDEFINIDOS (log(−1), asen(2), raíz de un negativo, factorial de no enteros) se dicen como tales, sin número; lo ilegible sigue con «No entiendo».
+['log(-1)', 'asen(2)', 'raiz(-4)', '(-3)!', '2,5!'].forEach(q => { const v = sci.ejecutar(q); t('control científico: «' + q + '» → indefinido, no adivina', /^⚠ .*no está definid/.test(v) && !/=|No entiendo/.test(v), v); });
+['sen', 'alert(1)', 'constructor', 'e()'].forEach(q => { const v = sci.ejecutar(q); t('control científico: «' + q + '» → no adivina', /^No entiendo esa cuenta/.test(v), v); });
 const RS = cat.recetas.find(r => r.id === 'calculadora_cientifica');
 t('receta «🧮 Calculadora científica» en el catálogo', !!RS);
 if (RS){ const pide = new RegExp(RS.pide, 'i');

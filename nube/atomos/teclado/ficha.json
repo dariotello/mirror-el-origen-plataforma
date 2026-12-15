@@ -48,5 +48,10 @@
   ],
   "metodos": [
     "valor"
-  ]
+  ],
+  "props": {
+    "teclas": "lista de {ver, pone} (hasta 60)",
+    "columnas": "1 a 8",
+    "compacto": "true = teclas más bajas"
+  }
 }

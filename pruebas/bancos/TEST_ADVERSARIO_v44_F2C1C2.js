@@ -1,3 +1,4 @@
+/* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 /* TEST ADVERSARIO — F2 (voz on-device) · C1 (Web Share) · C2 (acción por voz) · C3 (Contact Picker)
    31/07/2026 · corre con: node TEST_ADVERSARIO_v44_F2C1C2.js
    Extrae las funciones REALES de MIRROR/index.html y PLATAFORMA/index.html (no copias
@@ -2328,7 +2329,7 @@ for (const [etiqueta, archivo] of [['MIRROR', F_MIRROR], ['PLATAFORMA', F_PLAT]]
     t(P + 'PLAT-CEREBRAS el «Falta el secret» ya no sale como «algo falló y no sé qué»', /if \(\/Falta el secret\/i\.test\(d\)\)/.test(src));
     t(P + 'PLAT-CEREBRAS y se explica claro (motor principal + respaldo sin configurar)', /el motor de respaldo todavía no está configurado/.test(src));
     // — el salto de badge a v38 (orden de Darío tras auditoría en vivo)
-    t(P + 'PLAT-BADGE la plataforma saltó a v40 (25/09/2026: orden de Darío tras auditar los tres pilares)', /const PLATFORM_VERSION = 'v40';/.test(src));
+    t(P + 'PLAT-BADGE la plataforma saltó a v50 (15/12/2026: orden de Darío del 14/12, compuerta medida; antes v40 desde el 25/09)', /const PLATFORM_VERSION = 'v50';/.test(src));
   }
 
   /* ══════════ BARRA CHAT · WHATSAPP-STYLE (6/08/2026) ══════════

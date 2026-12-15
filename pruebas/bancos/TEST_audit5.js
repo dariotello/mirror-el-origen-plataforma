@@ -1,3 +1,4 @@
+/* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 /* TEST_audit5.js — auditoría en vivo 25/09/2026 (tarde) + salto de badge v40 de la PLATAFORMA.
    (1) «no tiene solapa de cierre, no me deja salir» (selector de voz más alto que la pantalla);
    (2) «el modo fácil no emite voz» (voz Online de Edge que no suena y falla en silencio);
@@ -74,11 +75,11 @@ t('el historial restaurado: las respuestas viejas de la entidad sobre versiones 
 t('lo que ya existía no se presenta como novedad', /NO es novedad de esta versión/.test(H));
 t('no se borra nada de la Firebase del usuario (sin DELETE en el arreglo)', !/_RECUERDO_DE_VERSION[\s\S]{0,400}DELETE/.test(H));
 console.log('━━━ (4) badge v40 + build .5 ━━━');
-t('PLATFORM_VERSION = v40', /const PLATFORM_VERSION = 'v40';/.test(H));
+t('PLATFORM_VERSION = v50 (v50, orden del 14/12)', /const PLATFORM_VERSION = 'v50';/.test(H));
 // v40-octubre (2/10): la build sube en cada entrega; lo que se amarra es que NO retroceda de la .7 auditada
 t('APP_BUILD ≥ 2026-09-25.7 (audit8 sobre la v40, nunca para atrás)', (function(){ const m=/const APP_BUILD = '([^']+)';/.exec(H); return !!m && m[1] >= '2026-09-25.7'; })());
 const nov=JSON.parse(/const APP_NOVEDADES = (\[[^\n]*\]);/.exec(H)[1]);
-t('1ª novedad: «✦ Generación v40…»', /^✦ Generación v40: tu MIRROR actúa en varios pasos, entiende por significado, te acompaña por voz y se actualiza solo\.$/.test(nov[0]));
+t('1ª novedad: «✦ Generación v50…» (y sigue nombrando lo de la v40)', /^✦ Generación v50: /.test(nov[0]) && /actúo en varios pasos, entiendo por significado/.test(nov[0]));
 t('el lector de ACTUALIZAR sigue leyendo build y novedades', /function actLeerBuild/.test(H) && nov.length>=5);
 t('la regla del modelo cita la versión VIVA (no «v38» fija)', /quedarte solo en «MIRROR \$\{\(typeof PLATFORM_VERSION!=='undefined'\)\?PLATFORM_VERSION:'v40'\}»/.test(H));
 t('no queda ningún «v38» visible fuera de comentarios/etiquetas de versión', !/[>«"']v38[<»"']/.test(H.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'')));

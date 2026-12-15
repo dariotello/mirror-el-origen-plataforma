@@ -1,3 +1,4 @@
+/* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 // t_octubre.js — la tanda del 2/10/2026 en navegador real (Chromium completo, /?app).
 // Uso: FILE=ruta/a/PLATAFORMA/index.html node t_octubre.js
 const { abrir } = require('./harness');
@@ -50,11 +51,11 @@ async function mandar(h, q, ms){ const n0=h.srv._reqs.length; await h.page.fill(
   // 4) «¿qué tiene de bueno la v40?» con el modelo vendiendo encuestas como nuevas
   { const h=await abrir({fb:true, reply:'La v40 trae varias cosas:\n• Actúa en varios pasos: busca, prepara y te deja las tarjetas.\n• Memoria que entiende por significado, en tu dispositivo.\n• Crear encuestas nuevas desde el chat.\n• Charla por voz y modo fácil.'});
     // v40-hechos2 (3/10): «¿qué tiene de bueno la v40?» ya lo contesta la APP con la lista real: ni encuestas ni nada que el modelo invente
-    const rqv=await mandar(h,'¿qué tiene de bueno la v40?', 2500);
+    const rqv=await mandar(h,'¿qué tiene de bueno la v50?', 2500);
     const txt=await h.page.evaluate(()=>{ const m=document.querySelectorAll('#chat .msg'); return m.length? m[m.length-1].innerText : ''; });
     t('la respuesta ya no vende las encuestas como nuevas', !/encuestas/i.test(txt), txt);
     t('  la contesta la app, sin pasar por el modelo', rqv.length===0);
-    t('  lo real sigue ahí', /actúa en varios pasos/i.test(txt) && /Mi versión: soy la v40/.test(txt));
+    t('  lo real sigue ahí', /act[úu][ao] en varios pasos/i.test(txt) && /Mi versión: soy la v50/.test(txt)); // v50: la 1ª novedad habla en 1ª persona («actúo»)
     // y el corrector de novedades sigue de red, para una repregunta que sí va al modelo
     await mandar(h,'¿y cuáles son esas ventajas?', 2500);
     const txt2=await h.page.evaluate(()=>{ const m=document.querySelectorAll('#chat .msg'); return m.length? m[m.length-1].innerText : ''; });

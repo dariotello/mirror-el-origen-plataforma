@@ -139,7 +139,8 @@ const nubeArchivos = {};   // ruta relativa → Buffer
     const e = { id, nombre: fi.nombre, name: fi.name, description: fi.description, tipo: fi.tipo || 'átomo', clase: fi.clase, version: fi.version,
       estado: fi.estado, dormible: fi.dormible === true, eventos: fi.eventos || [], metodos: fi.metodos || [], limites: fi.limites || [],
       archivo: id + '.js', huella: md5(env), bytes: env.length };
-    ['rol', 'se_ensambla_en', 'pista', 'aviso_si'].forEach(k => { if (fi[k]) e[k] = fi[k]; });
+    ['rol', 'se_ensambla_en', 'pista', 'aviso_si', 'props'].forEach(k => { if (fi[k]) e[k] = fi[k]; });
+    if (fi.en_recetas === false) e.en_recetas = false;   // v50: el armador, el exportador, el autoensamble… no van dentro de una receta
     cat.atomos.push(e);
   }
   const porId = {}; cat.atomos.forEach(a => porId[a.id] = a);
