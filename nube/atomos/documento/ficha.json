@@ -1,0 +1,58 @@
+{
+  "name": "documento",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/documento/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v50.js",
+    "pruebas/navegador/t_1215.js"
+  ],
+  "nombre": "Documento (átomo de pantalla)",
+  "clase": "pantalla",
+  "description": "Un texto de varios renglones para escribir (bloc de notas, acta, borrador). Evento «cambia»; métodos valor, poner, limpiar y agregar (suma un renglón al final).",
+  "proposito": "Escribir o ir anotando texto largo dentro de una herramienta.",
+  "disparadores": [
+    "recetas con texto largo («un bloc de notas», «un acta de la reunión»)"
+  ],
+  "entradas": [
+    "placeholder",
+    "renglones"
+  ],
+  "salidas": [
+    "el texto, cuando otro átomo lo pide"
+  ],
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "limites": [
+    "Texto plano: nunca HTML.",
+    "Vive mientras la herramienta está armada (para llevárselo: 💾)."
+  ],
+  "eventos": [
+    "cambia"
+  ],
+  "metodos": [
+    "valor",
+    "poner",
+    "limpiar",
+    "agregar"
+  ],
+  "props": {
+    "placeholder": "texto de ayuda cuando está vacío",
+    "renglones": "alto en renglones (3 a 20)"
+  }
+}

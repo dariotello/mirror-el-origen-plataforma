@@ -1,3 +1,4 @@
+/* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 // t_1016.js — build 2026-10-16.1: los hallazgos CONFIRMADOS de los 4 auditores del 16/10, probados en Chromium real.
 // Uso: FILE=…/PLATAFORMA/index.html NODE_PATH=$(npm root -g) node t_1016.js
 const { abrir } = require('./harness.js');
@@ -37,7 +38,7 @@ async function decir(h, q, ms){ const n0 = h.srv._reqs.length; await h.page.fill
     { const r = await decir(h, 'qué hora es en Tokio?'); t('control: «qué hora es en Tokio?» NO es la hora local → va al modelo', r.llamadas > 0 && !/🕐/.test(r.u), r); }
 
     for (const q of ['que verison sos','CUAL ES TU VERSION','EN QUE VERSION ESTAS','QUE BUILD SOS','ESTAS ACTUALIZADA?','sos la ultima version?','cuales son tus novedade']){
-      const r = await decir(h, q); t('versión fija: «' + q + '»', r.llamadas === 0 && r.u.indexOf('Mi versión: soy la v40 · build ' + (/const APP_BUILD = '([^']+)'/.exec(require('fs').readFileSync(process.env.FILE,'utf8'))||[])[1]) >= 0 /* v40-1023: la build que diga el archivo, no una fija */, r.u.slice(0,120));
+      const r = await decir(h, q); t('versión fija: «' + q + '»', r.llamadas === 0 && r.u.indexOf('Mi versión: soy la v50 · build ' + (/const APP_BUILD = '([^']+)'/.exec(require('fs').readFileSync(process.env.FILE,'utf8'))||[])[1]) >= 0 /* v40-1023: la build que diga el archivo, no una fija */, r.u.slice(0,120));
     }
     for (const q of ['CON QUE MODELO FUNCIONAS','QUE IA SOS','SOS CHATGPT?','sos gpt?','SOS LLAMA O GPT?']){
       const r = await decir(h, q); t('modelo fijo: «' + q + '» (sin ir al modelo)', r.llamadas === 0 && /openai\/gpt-oss-120b/.test(r.u), r);

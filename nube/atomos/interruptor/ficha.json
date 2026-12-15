@@ -45,5 +45,9 @@
   ],
   "metodos": [
     "valor"
-  ]
+  ],
+  "props": {
+    "rotulo": "texto antes de la opción",
+    "opciones": "lista de {ver, valor} (hasta 6)"
+  }
 }

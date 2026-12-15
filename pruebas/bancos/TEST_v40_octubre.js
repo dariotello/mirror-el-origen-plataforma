@@ -1,3 +1,4 @@
+/* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 /* TEST_v40_octubre.js — amarra la tanda del 2/10/2026 de la PLATAFORMA (builds 2026-10-02.1 y .2).
    H · v40-audit9 — hallazgos de la auditoría EN VIVO de Darío del 2/10 (10:22–10:39), corregidos en la .2
    Filosofía del banco: BUSCAR EL FALLO, no la confirmación. Cada promesa del LEEME tiene acá su prueba,
@@ -261,11 +262,11 @@ t('APP_BUILD = 2026-10-29.n o posterior (sobre la 23.2) — v40-1029', /const AP
 t('v40-saludo: aplicarNombresUI pone «<modo> activo» y cambia «Soy MIRROR» por el nombre de la entidad', /set\('hstatus', \(M\.mirror \|\| 'MIRROR'\) \+ ' activo'\)/.test(H) && /'Hola\. Soy ' \+ _app \+ '\.'/.test(H));
 {
   const nov = JSON.parse(/const APP_NOVEDADES = (\[[^\n]*\]);/.exec(H)[1]);
-  t('1ª novedad sigue siendo «Generación v40»', /^✦ Generación v40/.test(nov[0]));
+  t('1ª novedad: la generación vigente («Generación v50» desde el 15/12)', /^✦ Generación v50/.test(nov[0]));
   const pul = nov.find(n => /^🔧 Pulido de octubre/.test(n)) || '';
   t('sigue la novedad del pulido de octubre, en criollo', /↺ respaldo/.test(pul) && /dónde guardás lo mío/.test(pul));
 }
-t('badge QUIETO en v40 (sube solo con orden de Darío)', /PLATFORM_VERSION = 'v40'/.test(H));
+t('badge en v50 (subió con la orden de Darío del 14/12 y la compuerta medida)', /PLATFORM_VERSION = 'v50'/.test(H));
 
 /* ═════════ H · v40-audit9 (en vivo, 2/10) ═════════ */
 console.log('\n━━━ H · lo que encontró la auditoría en vivo del 2/10 ━━━');
@@ -376,7 +377,7 @@ console.log('\n━━━ J · auditoría completa del 3/10: datos fijos con las 
   t('…avisa del choque de nombres (el modo espejo también se llama «ATIS»)', /el botón del modo espejo también se llama «ATIS», igual que tu perfil/.test(ti));
   t('…y dice que es una IA y se puede equivocar', /No soy una persona: soy una IA, y me puedo equivocar/.test(ti));
   const tv = T(['miversion'], '¿sos mejor que las anteriores?');
-  t('su versión: «v40 · build 2026-10-03.1» + las novedades REALES (en vivo: «mejoras de estabilidad y manejo de tarjetas»)', /soy la v40 · build 2026-10-03\.1/.test(tv) && /Generación v40/.test(tv) && !/estabilidad/i.test(tv));
+  t('su versión: «v40 · build 2026-10-03.1» + las novedades REALES (en vivo: «mejoras de estabilidad y manejo de tarjetas»)', /soy la v40 · build 2026-10-03\.1/.test(tv) && /Generación v50/.test(tv) /* v50 (15/12): la 1ª novedad real ahora es «Generación v50» */ && !/estabilidad/i.test(tv));
   t('«¿te actualizás sola?» suma cómo se actualiza', /busco sola al abrir y cada 6 horas/i.test(T(['miversion'], '¿te actualizás sola?')));
   t('«Quería saber cómo se maneja este modo fácil.» → dato fijo (en vivo inventó botones de WhatsApp y mail)', h('Quería saber cómo se maneja este modo fácil.') === 'facil');
   const tf = T(['facil']);

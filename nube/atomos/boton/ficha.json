@@ -43,5 +43,8 @@
   "eventos": [
     "toca"
   ],
-  "metodos": []
+  "metodos": [],
+  "props": {
+    "texto": "lo que dice el botón"
+  }
 }

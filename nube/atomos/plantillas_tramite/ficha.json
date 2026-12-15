@@ -50,5 +50,6 @@
   "pista": "\\b(?:plantilla|machote)s?\\b|\\btr[aá]mites?\\b|\\bmodelo\\s+de\\s+(?:nota|carta|escrito|solicitud)\\b|(?:necesito|quiero|ten[gé]o\\s+que|ayudame\\s+a|arm[aá]me|hac[eé]me|redact[aá]me|escrib[ií]me)\\s+.*(?:justificar|inasistencia|ausencia|turno|reclamo|queja|certificado|constancia|autorizaci[oó]n|autorizar)",
   "aviso_si": "\\b(?:plantilla|machote)s?\\b|\\btr[aá]mites?\\b|\\bmodelo\\s+de\\s+(?:nota|carta|escrito|solicitud)\\b|(?:necesito|quiero|ten[gé]o\\s+que|ayudame\\s+a|arm[aá]me|hac[eé]me|redact[aá]me|escrib[ií]me)\\s+.*(?:justificar|inasistencia|ausencia|turno|reclamo|queja|certificado|constancia|autorizaci[oó]n|autorizar)",
   "eventos": [],
-  "metodos": []
+  "metodos": [],
+  "en_recetas": false
 }

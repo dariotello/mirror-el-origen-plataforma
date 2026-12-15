@@ -2,18 +2,19 @@
   "name": "superficie",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.0",
+  "version": "1.1",
   "estado": "despierto",
   "codigo": "nube/atomos/superficie/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_nube.js",
-    "pruebas/navegador/t_1123.js"
+    "pruebas/navegador/t_1123.js",
+    "pruebas/navegador/t_1215.js"
   ],
   "nombre": "Superficie (átomo de pantalla)",
   "clase": "pantalla",
   "rol": "superficie",
-  "description": "El papel donde se arma una herramienta en la conversación: título, «✕ desarmar» y una nota. Lo usan todas las recetas.",
+  "description": "El papel donde se arma una herramienta en la conversación: título, «💾 a mi compu», «✕ desarmar» y una nota. Lo usan todas las recetas.",
   "proposito": "Darle a cada herramienta armada su lugar en el chat y su botón para desarmarla.",
   "disparadores": [
     "cualquier receta de la nube (siempre es el primer átomo)"
@@ -42,5 +43,8 @@
     "Una herramienta por vez: armar otra desarma la anterior."
   ],
   "eventos": [],
-  "metodos": []
+  "metodos": [],
+  "props": {
+    "(la pone el armador)": "título y nota; la receta no le pasa props"
+  }
 }

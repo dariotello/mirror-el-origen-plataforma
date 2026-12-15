@@ -1,0 +1,45 @@
+{
+  "name": "estadistica",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/estadistica/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v50.js",
+    "pruebas/navegador/t_1215.js"
+  ],
+  "nombre": "Estadística (átomo lógico)",
+  "clase": "lógica",
+  "description": "Resume una lista con el código: cuántos ítems, cuántos marcados ☑ (asistencia) y, si los renglones traen números («Ana 8»), promedio, mínimo, máximo y suma. Método ejecutar(texto de la lista).",
+  "proposito": "Contar presentes o sacar un promedio sin que lo calcule el modelo.",
+  "disparadores": [
+    "recetas de asistencia, notas, puntajes"
+  ],
+  "entradas": [
+    "el valor de una lista (un ítem por renglón) o números sueltos"
+  ],
+  "salidas": [
+    "el resumen en una línea"
+  ],
+  "herramientas": [
+    "solo el código (sin red, sin modelo)"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "limites": [
+    "Toma el último número de cada renglón."
+  ],
+  "eventos": [],
+  "metodos": [
+    "ejecutar"
+  ]
+}

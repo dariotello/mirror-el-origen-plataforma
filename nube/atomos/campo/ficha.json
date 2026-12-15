@@ -49,5 +49,8 @@
     "poner",
     "limpiar",
     "agregar"
-  ]
+  ],
+  "props": {
+    "placeholder": "texto de ayuda cuando está vacío"
+  }
 }

@@ -56,5 +56,6 @@
   "vive_en": "nube",
   "clase": "lógica",
   "pista": "e-?mail|mail|correo|whats?app|wasap|wsp|n[uú]mero|tel[eé]fono|celu|m[oó]vil|direcci[oó]n|domicilio|d[oó]nde\\s+vive|agenda|contactos?",
-  "aviso_si": "(?:me\\s+pas[aá]s|pas[aá]me|me\\s+das|dame|dec[ií]me|cu[aá]l\\s+es|ten[eé]s)\\b.*\\b(?:mail|correo|whats?app|n[uú]mero|tel[eé]fono|celu|direcci[oó]n)\\b|(?:ten[eé]s|est[aá]|fij[aá]te|busc[aá]\\w*)\\s+en\\s+(?:la\\s+|mi\\s+|mis\\s+|tu\\s+|tus\\s+|los\\s+)?(?:agenda|contactos)"
+  "aviso_si": "(?:me\\s+pas[aá]s|pas[aá]me|me\\s+das|dame|dec[ií]me|cu[aá]l\\s+es|ten[eé]s)\\b.*\\b(?:mail|correo|whats?app|n[uú]mero|tel[eé]fono|celu|direcci[oó]n)\\b|(?:ten[eé]s|est[aá]|fij[aá]te|busc[aá]\\w*)\\s+en\\s+(?:la\\s+|mi\\s+|mis\\s+|tu\\s+|tus\\s+|los\\s+)?(?:agenda|contactos)",
+  "en_recetas": false
 }

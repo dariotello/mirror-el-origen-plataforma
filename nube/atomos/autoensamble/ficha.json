@@ -1,0 +1,57 @@
+{
+  "name": "autoensamble",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/autoensamble/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v50.js",
+    "pruebas/navegador/t_1215.js"
+  ],
+  "nombre": "Autoensamble (átomo lógico)",
+  "clase": "lógica",
+  "description": "⭐ Le pide al motor una receta JSON con SOLO los átomos del catálogo para una herramienta que no está en las recetas, y la entrega para que el armador la valide contra las fichas y la arme. Si falta un átomo, lo dice.",
+  "proposito": "Que la Plataforma arme sola, en vivo, herramientas que nadie escribió antes, sin ejecutar nada que venga del modelo.",
+  "disparadores": [
+    "«armame/creame/construime una <herramienta>» que no coincide con ninguna receta y no es una orden de las manos"
+  ],
+  "entradas": [
+    "el pedido y el catálogo de fichas"
+  ],
+  "salidas": [
+    "una receta validada, lo que falta o «no es una herramienta»"
+  ],
+  "herramientas": [
+    "el motor de IA del usuario (una llamada, a través de su proxy)",
+    "el validador del armador"
+  ],
+  "permisos": {
+    "lee": [
+      "el catálogo de fichas"
+    ],
+    "escribe": [],
+    "propone": [
+      "una receta para armar"
+    ],
+    "nunca": [
+      "ejecutar código que venga del modelo",
+      "inventar átomos",
+      "armar algo que no pasó la validación"
+    ]
+  },
+  "limites": [
+    "El modelo solo elige átomos y enlaces; la app valida y arma.",
+    "Una llamada al motor por pedido; sin motor, lo dice."
+  ],
+  "eventos": [],
+  "metodos": [
+    "resolver",
+    "prompt",
+    "leer",
+    "normalizar",
+    "usables"
+  ],
+  "en_recetas": false
+}

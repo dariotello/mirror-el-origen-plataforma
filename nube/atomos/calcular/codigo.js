@@ -4,7 +4,10 @@
    Entiende: + − × ÷ ^ % ! y paréntesis, coma o punto decimal; π (pi) y e; sen/sin, cos, tan/tg y sus inversas (asen, acos, atan),
    log (base 10), ln, √ / raiz / sqrt, abs; multiplicación implícita (2π, 3(4+1)). Ángulos en DEG (de fábrica, como la calculadora
    del aula) o RAD: «#rad» / «#deg» cambian el modo, y 30° fuerza grados aunque esté en RAD.
-   Si la cuenta no se entiende o no existe (tan 90°, log de un negativo, 0÷0), lo dice: no adivina. */
+   Si la cuenta no se entiende o no existe (tan 90°, log de un negativo, 0÷0), lo dice: no adivina.
+   v50 (15/12/2026 · auditoría en vivo del 07/12): un INDEFINIDO no es «no entiendo». tan(90°) sí se entendió: no existe, y se dice
+   así («tan(90°) no está definida: la tangente crece sin límite cerca de 90°»). El «No entiendo…» queda solo para lo ilegible. */
+function _indef(m){ const e = new Error(m); e.indef = true; return e; }
 const _FN = { sen: 'sin', sin: 'sin', seno: 'sin', cos: 'cos', coseno: 'cos', tan: 'tan', tg: 'tan', tangente: 'tan',
   asen: 'asin', asin: 'asin', arcsen: 'asin', arcsin: 'asin', acos: 'acos', arccos: 'acos', atan: 'atan', atg: 'atan', arctan: 'atan', arctg: 'atan',
   log: 'log', ln: 'ln', raiz: 'sqrt', sqrt: 'sqrt', abs: 'abs' };
@@ -25,16 +28,16 @@ function _calcTokens(s){
   }
   return out;
 }
-function _fact(n){ if (n < 0 || Math.floor(n) !== n) throw new Error('el factorial es solo de enteros desde 0'); if (n > 170) throw new Error('el factorial de ' + n + ' es demasiado grande'); let r = 1; for (let k = 2; k <= n; k++) r *= k; return r; }
+function _fact(n){ if (n < 0 || Math.floor(n) !== n) throw _indef(String(n).replace('.', ',').replace(/^-/, '−') + '! no está definido: el factorial es solo de enteros desde 0'); if (n > 170) throw new Error('el factorial de ' + n + ' es demasiado grande'); let r = 1; for (let k = 2; k <= n; k++) r *= k; return r; }
 function _aplicar(f, x){
   const g = _modo === 'deg' ? Math.PI / 180 : 1, R = function(v){ return Math.round(v * 1e12) / 1e12; };
   if (f === 'sin') return R(Math.sin(x * g));
   if (f === 'cos') return R(Math.cos(x * g));
-  if (f === 'tan'){ const c = R(Math.cos(x * g)); if (c === 0) throw new Error('tan(' + String(x).replace('.', ',') + (_modo === 'deg' ? '°' : '') + ') no está definida'); return Math.sin(x * g) / Math.cos(x * g); }
-  if (f === 'asin' || f === 'acos'){ if (x < -1 || x > 1) throw new Error(f.replace('a', 'arc') + ' solo existe entre −1 y 1'); return Math[f](x) / g; }
+  if (f === 'tan'){ const c = R(Math.cos(x * g)); if (c === 0){ const a = String(x).replace('.', ',') + (_modo === 'deg' ? '°' : ''); throw _indef('tan(' + a + ') no está definida: la tangente crece sin límite cerca de ' + a); } return Math.sin(x * g) / Math.cos(x * g); }
+  if (f === 'asin' || f === 'acos'){ if (x < -1 || x > 1) throw _indef(f.replace('a', 'arc') + '(' + String(x).replace('.', ',') + ') no está definido: solo existe entre −1 y 1'); return Math[f](x) / g; }
   if (f === 'atan') return Math.atan(x) / g;
-  if (f === 'log' || f === 'ln'){ if (x <= 0) throw new Error(f + ' solo existe para números mayores que 0'); return f === 'log' ? Math.log10(x) : Math.log(x); }
-  if (f === 'sqrt'){ if (x < 0) throw new Error('la raíz de un negativo no es un número real'); return Math.sqrt(x); }
+  if (f === 'log' || f === 'ln'){ if (x <= 0) throw _indef(f + '(' + String(x).replace('.', ',').replace(/^-/, '−') + ') no está definido: ' + f + ' solo existe para números mayores que 0'); return f === 'log' ? Math.log10(x) : Math.log(x); }
+  if (f === 'sqrt'){ if (x < 0) throw _indef('√(' + String(x).replace('.', ',').replace(/^-/, '−') + ') no está definida en los reales: la raíz de un negativo no es un número real'); return Math.sqrt(x); }
   if (f === 'abs') return Math.abs(x);
   throw new Error('función desconocida');
 }
@@ -56,7 +59,7 @@ function _calcular(expr){
   }
   function pot(){ const b = prim(); if (ver() === '^'){ toma(); return Math.pow(b, pot()); } return b; }
   function prod(){ let v = pot(); for (;;){ const o = ver();
-    if (o === '*' || o === '/'){ toma(); const d = pot(); if (o === '/' && d === 0) throw new Error('no se puede dividir por cero'); v = o === '*' ? v * d : v / d; }
+    if (o === '*' || o === '/'){ toma(); const d = pot(); if (o === '/' && d === 0) throw _indef('dividir por cero no está definido'); v = o === '*' ? v * d : v / d; }
     else if (arranca(o)) v = v * pot();        // multiplicación implícita: 2π, 3(4+1), 2sen(30)
     else return v; } }
   function suma(){ let v = prod(); while (ver() === '+' || ver() === '-'){ const o = toma(), d = prod(); v = o === '+' ? v + d : v - d; } return v; }
@@ -72,7 +75,8 @@ return {
     const s = String(expr == null ? '' : expr).trim().toLowerCase();
     if (s === '#rad' || s === '#deg'){ _modo = s.slice(1); return _modo === 'deg' ? 'Ángulos en grados (DEG): sen(30) = 0,5' : 'Ángulos en radianes (RAD): cos(π) = −1'; }
     try { return '= ' + _fmt(_calcular(expr)).replace(/^-/, '−'); }
-    catch(e){ return 'No entiendo esa cuenta (' + e.message + '). Probá así: (3+4)*2 o sen(30)'; }
+    catch(e){ if (e && e.indef) return '⚠ ' + e.message + '.';   // v50: se entendió, pero no existe → se dice como tal
+      return 'No entiendo esa cuenta (' + e.message + '). Probá así: (3+4)*2 o sen(30)'; }
   },
   calcular: _calcular,
   modo: function(m){ if (m === 'deg' || m === 'rad') _modo = m; return _modo; }

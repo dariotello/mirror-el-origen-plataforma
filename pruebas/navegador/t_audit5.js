@@ -1,3 +1,4 @@
+/* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 const { abrir } = require('./harness');
 let ok=0, bad=0; const t=(m,c,x)=>{ if(c){ok++; console.log('  ✅ '+m);} else {bad++; console.log('  ❌ '+m+(x!==undefined?' → '+JSON.stringify(x):''));} };
 (async()=>{
@@ -66,7 +67,7 @@ let ok=0, bad=0; const t=(m,c,x)=>{ if(c){ok++; console.log('  ✅ '+m);} else {
  // E) badge / build
  { const h = await abrir({}); const p=h.page;
    const r = await p.evaluate(()=>({ v: PLATFORM_VERSION, b: APP_BUILD, pie: (document.querySelector('[data-ver]')||{}).textContent, n0: APP_NOVEDADES[0] }));
-   t('badge v40 en el pie', r.v==='v40' && r.pie==='v40', r); t('build = la del archivo y ≥ 2026-09-25.7 (v40-octubre: sube en cada entrega)', r.b===/const APP_BUILD = '([^']+)'/.exec(require('fs').readFileSync(process.env.FILE,'utf8'))[1] && r.b>='2026-09-25.7', r.b); t('1ª novedad = Generación v40', /^✦ Generación v40/.test(r.n0));
+   t('badge v50 en el pie (v50: orden del 14/12)', r.v==='v50' && r.pie==='v50', r); t('build = la del archivo y ≥ 2026-09-25.7 (v40-octubre: sube en cada entrega)', r.b===/const APP_BUILD = '([^']+)'/.exec(require('fs').readFileSync(process.env.FILE,'utf8'))[1] && r.b>='2026-09-25.7', r.b); t('1ª novedad = Generación v50 (desde el 15/12)', /^✦ Generación v50/.test(r.n0));
    await h.close(); }
  console.log(bad ? `\n❌ ${bad} FALLAS · ${ok} OK` : `\n✅ TODO VERDE — ${ok} pruebas (navegador real)`);
  process.exit(bad?1:0);

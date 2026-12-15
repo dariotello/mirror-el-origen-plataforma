@@ -43,5 +43,8 @@
   "eventos": [],
   "metodos": [
     "poner"
-  ]
+  ],
+  "props": {
+    "texto": "texto inicial (puede ir vacío)"
+  }
 }

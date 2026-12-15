@@ -87,7 +87,9 @@ function _hechoVersionesAjenas(t){
   while ((m = re.exec(s))){
     // v40-1023 (auditor 1): «la v1.2 de mi tesis», «versión 3.12 de Python» no preguntan por ESTA app
     if (/^\s+(?:de|del|para)\s+(?!(?:la\s+app|esta\s+app|vos|mirror|la\s+plataforma)\b)/i.test(s.slice(re.lastIndex, re.lastIndex + 40))) continue;
-    const n = m[1].replace(',', '.'); if (n.replace('.', '') !== mias && out.indexOf(n) < 0) out.push(n); }
+    /* v50 (15/12/2026): con el badge en v50, «v5.0» (una versión de MIRROR, que numera con punto) se tomaba por la propia («50»). La
+       plataforma numera ENTERO: una versión con punto nunca es esta app. La red de pruebas lo cazó (t_octubre, «v5.0 vs v4.5»). */
+    const n = m[1].replace(',', '.'); if (out.indexOf(n) < 0) out.push(n); }
   return out;
 }
 function _hC(){ return (typeof CONFIG !== 'undefined' && CONFIG) || {}; }

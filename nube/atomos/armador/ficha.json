@@ -2,20 +2,24 @@
   "name": "armador",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.0",
+  "version": "1.1",
   "estado": "despierto",
   "codigo": "nube/atomos/armador/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_nube.js",
-    "pruebas/navegador/t_1123.js"
+    "pruebas/navegador/t_1123.js",
+    "pruebas/navegador/t_1215.js"
   ],
   "nombre": "Armador (átomo lógico)",
   "clase": "lógica",
-  "description": "Ensambla una herramienta desde una receta JSON validada contra el catálogo, y la devuelve lista para mostrar y desarmar.",
+  "description": "Ensambla una herramienta desde una receta JSON (del catálogo, escrita por el motor en el autoensamble, guardada o bajada a la compu) validada contra las fichas, y la devuelve lista para mostrar, bajar y desarmar.",
   "proposito": "Que cualquier herramienta se arme igual: receta → validar → traer átomos → pantalla y enlaces. Nada escrito a medida para una sola app.",
   "disparadores": [
-    "un pedido que coincide con una receta del catálogo («armame una calculadora»)"
+    "un pedido que coincide con una receta del catálogo («armame una calculadora»)",
+    "una receta que escribió el motor en el ⭐ autoensamble",
+    "una receta guardada por el usuario («guardala»)",
+    "la herramienta bajada con 💾 al abrirse desde la compu"
   ],
   "entradas": [
     "la receta (JSON) y el catálogo"
@@ -42,11 +46,14 @@
   },
   "limites": [
     "La receta describe la pantalla y los enlaces; no trae código.",
-    "Una herramienta por vez."
+    "Topes: 12 átomos, 14 piezas, 16 enlaces, 9000 caracteres; props solo las que declara la ficha, con datos planos.",
+    "No usa átomos marcados en_recetas: false."
   ],
   "eventos": [],
   "metodos": [
     "armar",
+    "armarReceta",
     "validar"
-  ]
+  ],
+  "en_recetas": false
 }

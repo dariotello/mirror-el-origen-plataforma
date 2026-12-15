@@ -1,0 +1,59 @@
+{
+  "name": "cronometro",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/cronometro/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v50.js",
+    "pruebas/navegador/t_1215.js"
+  ],
+  "nombre": "Cronómetro (átomo de pantalla)",
+  "clase": "pantalla",
+  "description": "Un reloj que cuenta hacia adelante (cronómetro, con «⏱ vuelta») o hacia atrás (temporizador). Eventos «vuelta» y «termina»; métodos valor (lo que marca, «01:23,4»), iniciar, pausar, reiniciar.",
+  "proposito": "Medir o limitar tiempos (una clase, una exposición, una prueba, un ejercicio) sin código nuevo.",
+  "disparadores": [
+    "recetas que miden tiempo («un cronómetro para la clase», «un temporizador de 5 minutos»)"
+  ],
+  "entradas": [
+    "regresiva_seg (si es temporizador)",
+    "rotulo"
+  ],
+  "salidas": [
+    "el tiempo en pantalla y el evento «vuelta»/«termina»"
+  ],
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "limites": [
+    "Hasta 24 h de cuenta regresiva.",
+    "Se apaga solo al desarmar."
+  ],
+  "eventos": [
+    "vuelta",
+    "termina"
+  ],
+  "metodos": [
+    "valor",
+    "iniciar",
+    "pausar",
+    "reiniciar"
+  ],
+  "props": {
+    "regresiva_seg": "número de segundos: si está, cuenta hacia atrás (temporizador); si no, cronómetro",
+    "rotulo": "texto corto arriba del reloj"
+  }
+}

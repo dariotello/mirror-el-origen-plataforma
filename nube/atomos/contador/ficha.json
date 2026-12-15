@@ -1,0 +1,60 @@
+{
+  "name": "contador",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/contador/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v50.js",
+    "pruebas/navegador/t_1215.js"
+  ],
+  "nombre": "Contador (átomo de pantalla)",
+  "clase": "pantalla",
+  "description": "Un número con «−», «＋» y «↺». Evento «cambia»; métodos valor, poner (un número) y limpiar (vuelve al inicio).",
+  "proposito": "Contar personas, vueltas, puntos o repeticiones con un toque.",
+  "disparadores": [
+    "recetas que cuentan («un contador de personas», «un marcador»)"
+  ],
+  "entradas": [
+    "rotulo",
+    "inicio",
+    "paso",
+    "minimo"
+  ],
+  "salidas": [
+    "el número en pantalla"
+  ],
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "limites": [
+    "Solo números."
+  ],
+  "eventos": [
+    "cambia"
+  ],
+  "metodos": [
+    "valor",
+    "poner",
+    "limpiar"
+  ],
+  "props": {
+    "rotulo": "texto corto al lado del número",
+    "inicio": "número inicial (0)",
+    "paso": "de a cuánto suma (1)",
+    "minimo": "número mínimo (sin tope si no está)"
+  }
+}

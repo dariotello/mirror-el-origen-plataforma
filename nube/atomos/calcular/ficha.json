@@ -2,14 +2,15 @@
   "name": "calcular",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.1",
+  "version": "1.2",
   "estado": "despierto",
   "codigo": "nube/atomos/calcular/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_nube.js",
     "pruebas/navegador/t_1123.js",
-    "pruebas/navegador/t_1201.js"
+    "pruebas/navegador/t_1201.js",
+    "pruebas/bancos/TEST_v50.js"
   ],
   "nombre": "Calcular (átomo lógico)",
   "clase": "lógica",
@@ -39,7 +40,8 @@
   "limites": [
     "Sin unidades ni variables, todavía (graficar una función es otro átomo).",
     "Ángulos en DEG de fábrica; «#rad» / «#deg» cambian el modo; 30° fuerza grados.",
-    "Redondea a 10 decimales."
+    "Redondea a 10 decimales.",
+    "Un indefinido (tan 90°, log de un negativo, 0÷0) se dice como tal; «No entiendo» es solo para lo ilegible."
   ],
   "eventos": [],
   "metodos": [

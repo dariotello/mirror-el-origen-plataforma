@@ -1,0 +1,26 @@
+/* ☁ ÁTOMO LÓGICO «estadistica» (v50, 15/12/2026) — resume una lista con el CÓDIGO: cuántos ítems hay, cuántos están marcados
+   (☑, la lista de asistencia) y, si los renglones traen números («Ana 8», «Juan 6,5»), la suma, el promedio, el mínimo y el
+   máximo. Lee el «valor» de una lista (un ítem por renglón) o números sueltos separados por espacios o punto y coma. */
+function _num(s){ const m = /(?:^|[\s:=])([−-]?\d+(?:[.,]\d+)?)(?!\S*[a-z])\s*$/i.exec(String(s).replace(/−/g, '-')) || /([−-]?\d+(?:[.,]\d+)?)/.exec(String(s).replace(/−/g, '-')); return m ? parseFloat(m[1].replace(',', '.')) : NaN; }
+function _f(v){ return String(Math.round(v * 100) / 100).replace('.', ',').replace(/^-/, '−'); }
+function resumir(txt){
+  const t = String(txt == null ? '' : txt);
+  let ren = t.split(/\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+  if (ren.length === 1 && !/^[☑☐~]/.test(ren[0]) && /^[\d\s.,;−-]+$/.test(ren[0])) ren = ren[0].split(/\s*;\s*|\s+/).filter(Boolean);
+  const r = { items: ren.length, marcados: 0, casillas: false, numeros: [] };
+  ren.forEach(function(x){ if (/^[☑☐]/.test(x)){ r.casillas = true; if (/^☑/.test(x)) r.marcados++; } const n = _num(x.replace(/^[☑☐~]\s*/, '')); if (isFinite(n)) r.numeros.push(n); });
+  return r;
+}
+return {
+  ejecutar: function(txt){
+    const r = resumir(txt);
+    if (!r.items) return 'Todavía no hay nada para contar.';
+    const p = [];
+    if (r.casillas) p.push('✔ ' + r.marcados + ' de ' + r.items + ' marcados' + (r.items - r.marcados ? ' (faltan ' + (r.items - r.marcados) + ')' : ''));
+    else p.push(r.items + (r.items === 1 ? ' ítem' : ' ítems'));
+    if (r.numeros.length){ const s = r.numeros.reduce(function(a, b){ return a + b; }, 0);
+      p.push('promedio ' + _f(s / r.numeros.length) + (r.numeros.length < r.items ? ' (de ' + r.numeros.length + ' con número)' : ''), 'mín ' + _f(Math.min.apply(null, r.numeros)), 'máx ' + _f(Math.max.apply(null, r.numeros)), 'suma ' + _f(s)); }
+    return p.join(' · ');
+  },
+  resumir: resumir
+};

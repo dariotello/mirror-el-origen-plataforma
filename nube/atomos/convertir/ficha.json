@@ -1,0 +1,45 @@
+{
+  "name": "convertir",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/convertir/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v50.js",
+    "pruebas/navegador/t_1215.js"
+  ],
+  "nombre": "Convertir unidades (átomo lógico)",
+  "clase": "lógica",
+  "description": "Pasa una medida de una unidad a otra con el código: «5 km a mi», «30 °C a °F», «2 kg a lb», «100 km/h a m/s». Longitud, masa, temperatura, volumen, tiempo, velocidad, superficie y datos. Método ejecutar(texto) → «5 km = 3,106856 mi».",
+  "proposito": "Que las conversiones las haga el código, no el modelo (que se equivoca con los factores).",
+  "disparadores": [
+    "recetas de conversión («un conversor de unidades»)"
+  ],
+  "entradas": [
+    "un texto «<número> <unidad> a <unidad>»"
+  ],
+  "salidas": [
+    "el resultado, o por qué no se puede"
+  ],
+  "herramientas": [
+    "solo el código (sin red, sin modelo)"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "limites": [
+    "Si no conoce una unidad o las dos miden cosas distintas, lo dice: no adivina."
+  ],
+  "eventos": [],
+  "metodos": [
+    "ejecutar"
+  ]
+}

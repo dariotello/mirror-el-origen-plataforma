@@ -1,3 +1,4 @@
+/* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 // t_1110.js — build 2026-11-10.x: (A) «Mi versión» sin agregados inventados (hallazgo en vivo de Darío, 06/11) ·
 // (B) la tabla periódica: ENTIDAD_PIEZAS sale de las fichas, y dormir/despertar el átomo dato_agenda (skill atomos-mirror).
 // Uso: FILE=…/index.html NODE_PATH=$(npm root -g) node t_1110.js. Sobre la 11-06.2 tiene que dar ROJO. Lleva CONTROLES.
@@ -15,7 +16,7 @@ async function decir(p, q, ms){ const a = (await p.evaluate(() => document.getEl
   { const h = await abrir({ fb:true, cfg:CFG }); const p = h.page;
     const log = await groqFalso(p, () => INVENTO);
     const r = await decir(p, 'QUE VERSION SOS Y COMO ESTAS?', 2200);
-    t('el bloque fijo de la versión está', /Mi versión: soy la v40 · build/.test(r), r.slice(0, 200));
+    t('el bloque fijo de la versión está', /Mi versión: soy la v50 · build/.test(r), r.slice(0, 200));
     t('la otra parte la contesta el modelo («Todo bien por acá»)', /Todo bien por acá/.test(r) && log.length > 0, r.slice(-300));
     t('la frase inventada («manejo mejor… soy compatible…») NO aparece', !/manejo mejor|soy compatible|afinad/.test(r), r.slice(-300));
     t('sin errores de página', !(p._pe || []).length, p._pe);
