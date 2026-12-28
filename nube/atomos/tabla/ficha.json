@@ -1,0 +1,67 @@
+{
+  "name": "tabla",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/tabla/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
+  ],
+  "clase": "pantalla",
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "nombre": "Tabla con cálculos (átomo de pantalla)",
+  "description": "Planilla con columnas y cálculo por fila (cuenta, promedio, suma) y total al pie. Ya trae «＋ fila» y ✕. Evento «cambia»; métodos valor (filas para grafico/word/estadistica), agregar y vaciar.",
+  "proposito": "Cargar datos ordenados y calcularlos con código (notas, gastos, mediciones), y pasárselos a otra pieza.",
+  "disparadores": [
+    "recetas con planillas: «una planilla de notas», «una tabla de mediciones»"
+  ],
+  "entradas": [
+    "columnas",
+    "filas",
+    "pie"
+  ],
+  "salidas": [
+    "la planilla en pantalla y sus filas con encabezado"
+  ],
+  "limites": [
+    "Hasta 8 columnas y 200 filas.",
+    "Una celda vacía no vale cero."
+  ],
+  "eventos": [
+    "cambia"
+  ],
+  "metodos": [
+    "valor",
+    "agregar",
+    "vaciar"
+  ],
+  "props": {
+    "columnas": "lista de {nombre, tipo: texto|numero|casilla|cuenta|promedio|suma, cuenta: \"(largo*ancho)/2\" con los nombres en minúscula y _ (solo en tipo cuenta)}",
+    "filas": "filas vacías al empezar (3)",
+    "pie": "promedio | suma: total de cada columna abajo"
+  },
+  "usa": [
+    "calcular"
+  ],
+  "trae": [
+    "agregar",
+    "vaciar"
+  ],
+  "da_datos": true
+}

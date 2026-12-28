@@ -1,4 +1,4 @@
-/* ☁ ÁTOMO DE LA NUBE «cronometro» v1.0 — GENERADO por armar.js desde nube/atomos/cronometro/codigo.js. NO SE EDITA A MANO.
+/* ☁ ÁTOMO DE LA NUBE «cronometro» v1.1 — GENERADO por armar.js desde nube/atomos/cronometro/codigo.js. NO SE EDITA A MANO.
    Lo trae el cargador del núcleo (organos/cargador) cuando un pedido lo necesita, y lo suelta al terminar. */
 (function(){
 var fabrica = function(){
@@ -38,6 +38,6 @@ return {
   }
 };
 };
-if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("cronometro", "1.0", fabrica);
+if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("cronometro", "1.1", fabrica);
 else if (typeof module !== 'undefined' && module.exports) module.exports = fabrica;
 })();

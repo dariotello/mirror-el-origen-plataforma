@@ -2,14 +2,16 @@
   "name": "armador",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.1",
+  "version": "1.2",
   "estado": "despierto",
   "codigo": "nube/atomos/armador/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_nube.js",
     "pruebas/navegador/t_1123.js",
-    "pruebas/navegador/t_1215.js"
+    "pruebas/navegador/t_1215.js",
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
   ],
   "nombre": "Armador (átomo lógico)",
   "clase": "lógica",
@@ -47,13 +49,15 @@
   "limites": [
     "La receta describe la pantalla y los enlaces; no trae código.",
     "Topes: 12 átomos, 14 piezas, 16 enlaces, 9000 caracteres; props solo las que declara la ficha, con datos planos.",
-    "No usa átomos marcados en_recetas: false."
+    "No usa átomos marcados en_recetas: false.",
+    "Entre herramientas solo pasan datos (texto), del átomo que declara da_datos al que declara recibe_datos: nunca código."
   ],
   "eventos": [],
   "metodos": [
     "armar",
     "armarReceta",
-    "validar"
+    "validar",
+    "conectar"
   ],
   "en_recetas": false
 }

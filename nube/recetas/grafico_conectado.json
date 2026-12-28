@@ -1,0 +1,20 @@
+{
+  "id": "grafico_conectado",
+  "version": "1.0",
+  "nombre": "📈 Gráfico",
+  "description": "El gráfico de los datos de otra herramienta armada.",
+  "pide": "(?!)",
+  "atomos": [
+    "superficie",
+    "grafico",
+    "calcular"
+  ],
+  "pantalla": [
+    {
+      "id": "g",
+      "atomo": "grafico",
+      "props": {}
+    }
+  ],
+  "enlaces": []
+}

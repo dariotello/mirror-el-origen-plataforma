@@ -1,4 +1,4 @@
-/* ☁ ÁTOMO DE LA NUBE «superficie» v1.1 — GENERADO por armar.js desde nube/atomos/superficie/codigo.js. NO SE EDITA A MANO.
+/* ☁ ÁTOMO DE LA NUBE «superficie» v1.2 — GENERADO por armar.js desde nube/atomos/superficie/codigo.js. NO SE EDITA A MANO.
    Lo trae el cargador del núcleo (organos/cargador) cuando un pedido lo necesita, y lo suelta al terminar. */
 (function(){
 var fabrica = function(){
@@ -20,11 +20,16 @@ return {
       + (props.suelta ? '' : '<span style="display:flex;gap:6px;">'
       + '<button type="button" data-nube="guardar" title="Bajarla a tu compu como un archivo que funciona solo, sin internet. La app no se queda con copia." style="cursor:pointer;background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 8px;font:inherit;font-size:12px;opacity:.8;">💾 a mi compu</button>'
       + '<button type="button" data-nube="cerrar" title="Desarmar: suelto las piezas y libero la memoria" style="cursor:pointer;background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:2px 8px;font:inherit;font-size:12px;opacity:.8;">✕ desarmar</button></span>') + '</div>'
+      + '<div data-nube="conexion" style="display:none;align-items:center;gap:8px;font-size:12px;margin-bottom:8px;"><span></span><button type="button" data-nube="desconectar" style="white-space:nowrap;cursor:pointer;background:transparent;border:1px solid currentColor;color:inherit;border-radius:6px;padding:1px 7px;font:inherit;font-size:11px;opacity:.8;">✂ desconectar</button></div>'
       + '<div data-nube="cuerpo" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"></div>'
       + '<div style="font-size:11px;opacity:.55;margin-top:10px;">' + _supEsc(props.nota || '') + '</div></div>';
     const cerrar = nodo.querySelector('[data-nube="cerrar"]'), guardar = nodo.querySelector('[data-nube="guardar"]');
+    const cx = nodo.querySelector('[data-nube="conexion"]'), cb = cx.querySelector('button'); let alCortar = null;
+    cb.addEventListener('click', function(){ if (alCortar) alCortar(); });
     return {
       nodo: nodo,
+      // v60: de qué herramienta recibe datos («🔗 …»); sin función de corte, el aviso queda solo (la otra ya no está)
+      conexion: function(t, fn){ cx.style.display = t ? 'flex' : 'none'; cx.querySelector('span').textContent = t || ''; alCortar = fn || null; cb.style.display = fn ? '' : 'none'; },
       cuerpo: nodo.querySelector('[data-nube="cuerpo"]'),
       alCerrar: function(fn){ if (cerrar) cerrar.addEventListener('click', fn); },
       alGuardar: function(fn){ if (guardar) guardar.addEventListener('click', fn); }
@@ -32,6 +37,6 @@ return {
   }
 };
 };
-if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("superficie", "1.1", fabrica);
+if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("superficie", "1.2", fabrica);
 else if (typeof module !== 'undefined' && module.exports) module.exports = fabrica;
 })();

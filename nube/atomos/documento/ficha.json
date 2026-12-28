@@ -8,7 +8,9 @@
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_v50.js",
-    "pruebas/navegador/t_1215.js"
+    "pruebas/navegador/t_1215.js",
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
   ],
   "nombre": "Documento (átomo de pantalla)",
   "clase": "pantalla",
@@ -54,5 +56,6 @@
   "props": {
     "placeholder": "texto de ayuda cuando está vacío",
     "renglones": "alto en renglones (3 a 20)"
-  }
+  },
+  "da_datos": true
 }

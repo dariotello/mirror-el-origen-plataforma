@@ -10,7 +10,9 @@
     "pruebas/bancos/TEST_nube.js",
     "pruebas/navegador/t_1123.js",
     "pruebas/bancos/TEST_v50.js",
-    "pruebas/navegador/t_1215.js"
+    "pruebas/navegador/t_1215.js",
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
   ],
   "nombre": "Lista (átomo de pantalla)",
   "clase": "pantalla",
@@ -52,5 +54,6 @@
   ],
   "props": {
     "casillas": "true = cada ítem con casilla ☐/☑ (asistencia, control)"
-  }
+  },
+  "da_datos": true
 }

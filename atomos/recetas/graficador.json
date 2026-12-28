@@ -1,0 +1,52 @@
+{
+ "id": "graficador",
+ "version": "1.0",
+ "nombre": "📈 Graficador de funciones",
+ "description": "Escribís una función de x y la dibuja.",
+ "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?(?:graficador(?:a)?(?:\\s+de\\s+funci[oó]n(?:es)?)?|gr[aá]fic[oa]\\s+de\\s+(?:una\\s+)?funci[oó]n(?:es)?)\\s*[.!?]*\\s*$",
+ "atomos": [
+  "superficie",
+  "campo",
+  "boton",
+  "grafico",
+  "calcular"
+ ],
+ "pantalla": [
+  {
+   "id": "f",
+   "atomo": "campo",
+   "props": {
+    "placeholder": "f(x) = … por ejemplo sen(x) o x^2 - 3"
+   }
+  },
+  {
+   "id": "ir",
+   "atomo": "boton",
+   "props": {
+    "texto": "graficar"
+   }
+  },
+  {
+   "id": "g",
+   "atomo": "grafico",
+   "props": {
+    "tipo": "funcion",
+    "funcion": "sen(x)"
+   }
+  }
+ ],
+ "enlaces": [
+  {
+   "cuando": "f.enter",
+   "tomar": "f",
+   "entregar_a": "g",
+   "metodo": "poner"
+  },
+  {
+   "cuando": "ir.toca",
+   "tomar": "f",
+   "entregar_a": "g",
+   "metodo": "poner"
+  }
+ ]
+}

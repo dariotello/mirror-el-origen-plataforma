@@ -1,0 +1,61 @@
+{
+  "name": "grafico",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/grafico/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
+  ],
+  "clase": "pantalla",
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "nombre": "Gráfico (átomo de pantalla)",
+  "description": "Dibuja lo que le entregan con poner: el valor de una tabla o lista (barras; puntos x-y si hay dos columnas de números) o, con tipo \"funcion\", una función de x como sen(x). Métodos poner y limpiar.",
+  "proposito": "Ver los datos de otra pieza, o una función, sin código nuevo.",
+  "disparadores": [
+    "recetas con gráficos: «un graficador de funciones», «graficá la planilla»"
+  ],
+  "entradas": [
+    "los datos de otra pieza, o la función"
+  ],
+  "salidas": [
+    "el gráfico en pantalla"
+  ],
+  "limites": [
+    "Una serie por vez (con selector si hay varias).",
+    "Hasta 40 barras.",
+    "La función la evalúa «calcular»: donde no existe, la línea se corta."
+  ],
+  "eventos": [],
+  "metodos": [
+    "poner",
+    "limpiar"
+  ],
+  "props": {
+    "tipo": "auto | puntos | funcion",
+    "funcion": "función inicial, ej. \"x^2\" (solo tipo funcion)",
+    "desde": "x inicial (-10)",
+    "hasta": "x final (10)",
+    "angulos": "rad (de fábrica) | deg"
+  },
+  "usa": [
+    "calcular"
+  ],
+  "recibe_datos": "poner"
+}

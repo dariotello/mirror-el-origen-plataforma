@@ -647,7 +647,8 @@ let motorActivo = 'groq'; // para mostrar qué motor respondió, si hace falta
    El principal no cambia en nada: esto vive SOLO en la rama del respaldo. */
 const RESPALDO_TEMP_MAX = 0.35;
 const RESPALDO_HONESTO = '\n\n=== MODO RESPALDO (honestidad reforzada) ===\nAhora contestás como MOTOR DE RESPALDO (un modelo más chico que el principal). Regla dura: afirmá SOLO lo que está escrito en este system o en el contexto del mensaje, o conocimiento general seguro. Sobre esta app, su versión, tus funciones, el usuario, sus datos, su memoria o sus documentos: si no está escrito acá, decí «eso no lo sé con certeza» y no lo completes. No inventes funciones, nombres, cifras, fechas ni citas. Mejor corto y cierto que largo y dudoso.';
-function respaldoSystem(sp){ return String(sp || '') + RESPALDO_HONESTO; }
+// v60 (27/12): el pedido de una RECETA (autoensamble) no lleva este agregado: habla de charlar con cuidado, y el motor chico terminaba charlando en vez de dar el JSON
+function respaldoSystem(sp){ return /^.{0,90}juntando ÁTOMOS de un catálogo cerrado/.test(String(sp || '')) ? String(sp) : String(sp || '') + RESPALDO_HONESTO; }
 function respaldoTemp(t){ const n = Number(t); return isFinite(n) ? Math.min(n, RESPALDO_TEMP_MAX) : RESPALDO_TEMP_MAX; }
 function respaldoChip(){
   if (!motorActivo || motorActivo === 'groq') return '';

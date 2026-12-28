@@ -1,0 +1,47 @@
+{
+ "id": "grafico",
+ "version": "1.0",
+ "nombre": "📈 Gráfico",
+ "description": "Una tabla y su gráfico; si hay otra herramienta con datos, se conecta con ella.",
+ "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?gr[aá]fic[oa](?:\\s+de\\s+(?:barras|puntos|l[ií]neas?))?(?:\\s+(?:con|de|para)\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,3})?\\s*[.!?]*\\s*$",
+ "pide_con_datos": "^\\s*(?:grafic[aá](?:me)?(?:lo|la|los|las)|grafic[aá](?:me)?\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,4})\\s*[.!?]*\\s*$",
+ "con_datos": "grafico_conectado",
+ "atomos": [
+  "superficie",
+  "tabla",
+  "grafico",
+  "calcular"
+ ],
+ "pantalla": [
+  {
+   "id": "datos",
+   "atomo": "tabla",
+   "props": {
+    "columnas": [
+     {
+      "nombre": "Dato",
+      "tipo": "texto"
+     },
+     {
+      "nombre": "Valor",
+      "tipo": "numero"
+     }
+    ],
+    "filas": 4
+   }
+  },
+  {
+   "id": "g",
+   "atomo": "grafico",
+   "props": {}
+  }
+ ],
+ "enlaces": [
+  {
+   "cuando": "datos.cambia",
+   "tomar": "datos",
+   "entregar_a": "g",
+   "metodo": "poner"
+  }
+ ]
+}

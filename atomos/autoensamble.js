@@ -1,4 +1,4 @@
-/* ☁ ÁTOMO DE LA NUBE «autoensamble» v1.0 — GENERADO por armar.js desde nube/atomos/autoensamble/codigo.js. NO SE EDITA A MANO.
+/* ☁ ÁTOMO DE LA NUBE «autoensamble» v1.1 — GENERADO por armar.js desde nube/atomos/autoensamble/codigo.js. NO SE EDITA A MANO.
    Lo trae el cargador del núcleo (organos/cargador) cuando un pedido lo necesita, y lo suelta al terminar. */
 (function(){
 var fabrica = function(){
@@ -34,6 +34,7 @@ function prompt(cat, pedido, ejemplo){
     + '"enlaces":[{"cuando":"<id de pieza>.<evento>","tomar":"<id de pieza con método valor>","pasar_por":"<átomo lógico, opcional>","entregar_a":"<id de pieza>","metodo":"<método de esa pieza>","limpiar":true|false}]}\n'
     + 'REGLAS: «superficie» va siempre en atomos y nunca en pantalla. Cada enlace: cuando un evento de una pieza ocurre, se toma el valor de otra pieza, '
     + 'opcionalmente pasa por un átomo lógico (su método ejecutar) y se entrega con un método a otra pieza. Las cuentas, conversiones y resúmenes los hacen los átomos lógicos, nunca vos. '
+    + 'No agregues botones para lo que una pieza YA TRAE (cronometro, contador, tabla y word tienen los suyos). Para planillas con cuentas usá tabla; para dibujar, el valor de una tabla o lista se entrega a grafico (evento cambia → poner); para un archivo Word, a word. '
     + 'Máximo 12 piezas y 16 enlaces. Textos cortos, en español rioplatense.\n'
     + 'Si para cumplir el pedido hace falta algo que NINGÚN átomo hace (GPS, cámara, mandar mensajes, internet…), NO lo simules: devolvé '
     + '{"falta":[{"atomo":"nombre_snake_case_del_atomo_que_faltaria","para":"qué haría"}],"porque":"una frase"}.\n'
@@ -58,12 +59,29 @@ function leer(txt){
   return { tipo: 'ilegible' };
 }
 // lo que el modelo suele olvidar y no cambia el sentido: superficie y los átomos que sí usó. Nada más: lo demás lo juzga el validador.
+/* v60 — hallazgo de Darío (15/12): «ARMAME UN CRONÓMETRO» salió con 3 botones repetidos («Iniciar», «Pausar», «Reiniciar») al lado de los del
+   propio cronómetro. La ficha ahora dice qué acciones YA TRAE una pieza (trae): un botón que solo dispara una de esas, o que no hace nada, sobra. */
+function _redundantes(r, fi){
+  if (!Array.isArray(r.enlaces)) return;
+  const de = {}; r.pantalla.forEach(function(p){ if (p && p.id) de[p.id] = p.atomo; });
+  const sobra = r.pantalla.filter(function(p){ if (!p || p.atomo !== 'boton') return false;
+    const suyos = r.enlaces.filter(function(e){ return e && String(e.cuando || '').split('.')[0] === p.id; });
+    if (!suyos.length) return r.pantalla.some(function(q){ return q && (fi(q.atomo).trae || []).length; });
+    return suyos.every(function(e){ return !e.tomar && (fi(de[e.entregar_a]).trae || []).indexOf(e.metodo) >= 0; }); }).map(function(p){ return p.id; });
+  if (!sobra.length) return;
+  r.pantalla = r.pantalla.filter(function(p){ return !(p && sobra.indexOf(p.id) >= 0); });
+  r.enlaces = r.enlaces.filter(function(e){ return !(e && sobra.indexOf(String(e.cuando || '').split('.')[0]) >= 0); });
+  if (!r.pantalla.some(function(p){ return p && p.atomo === 'boton'; })) r.atomos = r.atomos.filter(function(a){ return a !== 'boton'; });
+}
 function normalizar(r, cat, pedido){
   const ids = ((cat && cat.atomos) || []).map(function(a){ return a.id; });
   r.atomos = Array.isArray(r.atomos) ? r.atomos.filter(function(a){ return typeof a === 'string'; }) : [];
+  const fi = function(id){ return ((cat && cat.atomos) || []).find(function(a){ return a.id === id; }) || {}; };
   const sumar = function(a){ if (typeof a === 'string' && ids.indexOf(a) >= 0 && r.atomos.indexOf(a) < 0) r.atomos.push(a); };
   sumar('superficie'); r.pantalla.forEach(function(p){ if (p) sumar(p.atomo); }); (Array.isArray(r.enlaces) ? r.enlaces : []).forEach(function(e){ if (e && e.pasar_por) sumar(e.pasar_por); });
   r.pantalla = r.pantalla.filter(function(p){ return !(p && p.atomo === 'superficie'); });
+  _redundantes(r, fi);
+  r.atomos.slice().forEach(function(a){ (fi(a).usa || []).forEach(sumar); });   // v60: lo que un átomo usa (tabla → calcular) viene con él
   r.id = 'auto_' + (_slug(r.id) || _slug(pedido) || 'herramienta').replace(/^auto_/, '');
   r.nombre = String(r.nombre || pedido || 'Herramienta').replace(/[<>]/g, '').slice(0, 60);
   delete r.pide;
@@ -71,17 +89,31 @@ function normalizar(r, cat, pedido){
 }
 // el átomo que habría hecho falta, según lo que dijo el validador (un átomo inventado = el que falta)
 function faltantesDeValidacion(mal){ return (mal || []).map(function(m){ const x = /falta el átomo «([^»]+)»/.exec(m); return x ? { atomo: _slug(x[1]), para: '' } : null; }).filter(Boolean); }
+/* v60 — hallazgo de Darío (15/12): «ARMAME UNA LISTA DE ASISTENCIA» → el motor no devolvió una receta legible y el pedido cayó a la charla, que
+   FINGIÓ una lista de texto. Ahora, si el pedido es inequívoco (api.claro) y el motor lo niega o contesta otra cosa —o si la receta no pasa la
+   validación—, se le pide UNA vez más con el error adentro. Si vuelve a fallar: «no_pudo», y la app lo dice; nunca va a la charla.
+   api.alResponder recibe lo que contestó el motor, crudo, para poder diagnosticar. */
+const PEGA = { no_es: 'dijiste que no es una herramienta, y SÍ lo es: el usuario quiere usarla, no leerla', ilegible: 'no era un objeto JSON completo (contestaste texto o quedó cortado)' };
 async function resolver(pedido, api){
-  const cat = api.catalogo || {}, p = prompt(cat, pedido, api.ejemplo || EJEMPLO);
-  const txt = await api.preguntar([{ role: 'user', content: p.user }], p.system);
-  const l = leer(txt);
-  if (l.tipo !== 'receta') return l;
-  const r = normalizar(l.receta, cat, pedido), mal = api.validar(r, cat);
-  if (mal.length){ const f = faltantesDeValidacion(mal); return f.length ? { tipo: 'falta', faltan: f, porque: 'la receta usaba piezas que no existen', mal: mal } : { tipo: 'invalida', mal: mal }; }
-  return { tipo: 'receta', receta: r };
+  const cat = api.catalogo || {}, p = prompt(cat, pedido, api.ejemplo || EJEMPLO); let ult = null;
+  for (let n = 1; n <= 2; n++){
+    let txt;
+    try { txt = await api.preguntar([{ role: 'user', content: p.user }], p.system + (n === 1 ? '' : '\n\nATENCIÓN, SEGUNDO Y ÚLTIMO INTENTO: tu respuesta anterior no sirvió: ' + ult.pega + '. Devolvé SOLO la receta en JSON, corta y completa: tu respuesta empieza con { y termina con }.'), n); }
+    catch(e){ if (n === 1) throw e; return Object.assign(ult.res, { segundo: String((e && e.message) || e) }); }
+    const l = leer(txt); let res = l, pega = PEGA[l.tipo] || '';
+    if (l.tipo === 'receta'){
+      const r = normalizar(l.receta, cat, pedido), mal = api.validar(r, cat);
+      if (!mal.length) res = { tipo: 'receta', receta: r, intentos: n };
+      else { const f = faltantesDeValidacion(mal); res = f.length ? { tipo: 'falta', faltan: f, porque: 'la receta usaba piezas que no existen', mal: mal } : { tipo: 'invalida', mal: mal }; pega = f.length ? '' : 'la receta tenía errores: ' + mal.slice(0, 4).join('; '); }
+    }
+    try { if (api.alResponder) api.alResponder({ intento: n, lectura: res.tipo, crudo: String(txt || '') }); } catch(e){}
+    if (!pega || (!api.claro && res.tipo !== 'invalida')) return res;
+    if (n === 2) return res.tipo === 'invalida' ? res : { tipo: 'no_pudo', motivo: res.tipo };
+    ult = { pega: pega, res: res.tipo === 'invalida' ? res : { tipo: 'no_pudo', motivo: res.tipo } };
+  }
 }
 return { resolver: resolver, prompt: prompt, leer: leer, normalizar: normalizar, usables: usables };
 };
-if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("autoensamble", "1.0", fabrica);
+if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("autoensamble", "1.1", fabrica);
 else if (typeof module !== 'undefined' && module.exports) module.exports = fabrica;
 })();

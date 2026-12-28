@@ -1,4 +1,4 @@
-/* ☁ ÁTOMO DE LA NUBE «calcular» v1.2 — GENERADO por armar.js desde nube/atomos/calcular/codigo.js. NO SE EDITA A MANO.
+/* ☁ ÁTOMO DE LA NUBE «calcular» v1.3 — GENERADO por armar.js desde nube/atomos/calcular/codigo.js. NO SE EDITA A MANO.
    Lo trae el cargador del núcleo (organos/cargador) cuando un pedido lo necesita, y lo suelta al terminar. */
 (function(){
 var fabrica = function(){
@@ -15,15 +15,25 @@ function _indef(m){ const e = new Error(m); e.indef = true; return e; }
 const _FN = { sen: 'sin', sin: 'sin', seno: 'sin', cos: 'cos', coseno: 'cos', tan: 'tan', tg: 'tan', tangente: 'tan',
   asen: 'asin', asin: 'asin', arcsen: 'asin', arcsin: 'asin', acos: 'acos', arccos: 'acos', atan: 'atan', atg: 'atan', arctan: 'atan', arctg: 'atan',
   log: 'log', ln: 'ln', raiz: 'sqrt', sqrt: 'sqrt', abs: 'abs' };
-let _modo = 'deg';
+let _modo = 'deg', _vars = null;   // v60: _vars = variables con valor (las columnas de una tabla, la x de un gráfico); solo mientras dura «conDatos»
+// v60: con variables, la palabra más larga que sea una variable, una función o una constante («xsen(x)» = x·sen(x); «nota_1» entera)
+function _palabraConVar(r){
+  const w = /^[a-z_][a-z0-9_]*/.exec(r)[0];
+  for (let k = w.length; k > 0; k--){ const p = w.slice(0, k);
+    if (Object.prototype.hasOwnProperty.call(_vars, p)) return { tk: { k: _vars[p] }, largo: k };
+    if (Object.prototype.hasOwnProperty.call(_FN, p) && (k < w.length || r[k] === '(' || r[k] === '√' || /[\dπ]/.test(r[k] || ''))) return { tk: { f: _FN[p] }, largo: k };
+    if (p === 'pi') return { tk: { k: Math.PI }, largo: k }; if (p === 'e') return { tk: { k: Math.E }, largo: k }; }
+  throw new Error('no conozco «' + w + '»');
+}
 function _calcTokens(s){
-  s = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/×|x(?=\s*[\d(πa-z√])/gi, '*').replace(/·/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/\s+/g, '');
+  s = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(_vars ? /×/g : /×|x(?=\s*[\d(πa-z√])/gi, '*').replace(/·/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/\s+/g, '');
   const out = []; let i = 0;
   while (i < s.length){
     const c = s[i];
     if (/[\d.,]/.test(c)){ let j = i; while (j < s.length && /[\d.,]/.test(s[j])) j++; const n = s.slice(i, j).replace(',', '.'); if (!/^\d*\.?\d+$|^\d+\.$/.test(n)) throw new Error('número raro «' + s.slice(i, j) + '»'); out.push(+n); i = j; continue; }
     if (c === 'π'){ out.push({ k: Math.PI }); i++; continue; }
     if (c === '√'){ out.push({ f: 'sqrt' }); i++; continue; }
+    if (_vars && /[a-z_]/.test(c)){ const t = _palabraConVar(s.slice(i)); out.push(t.tk); i += t.largo; continue; }
     if (/[a-z]/.test(c)){ let j = i; while (j < s.length && /[a-z]/.test(s[j])) j++; const w = s.slice(i, j);
       if (w === 'pi') out.push({ k: Math.PI }); else if (w === 'e') out.push({ k: Math.E }); else if (_FN[w]) out.push({ f: _FN[w] }); else throw new Error('no conozco «' + w + '»');
       i = j; continue; }
@@ -70,7 +80,7 @@ function _calcular(expr){
   const v = suma();
   if (p < tk.length) throw new Error('sobra algo al final');
   if (!isFinite(v)) throw new Error('el resultado no es un número finito');
-  const r = Math.round(v * 1e10) / 1e10;
+  const r = _vars ? Number(v.toPrecision(12)) : Math.round(v * 1e10) / 1e10;   // v60: con datos (laboratorio) se redondea por cifras, no por decimales
   return Object.is(r, -0) ? 0 : r;
 }
 function _fmt(v){ return String(v).replace('.', ','); }
@@ -83,9 +93,11 @@ return {
       return 'No entiendo esa cuenta (' + e.message + '). Probá así: (3+4)*2 o sen(30)'; }
   },
   calcular: _calcular,
+  // v60: la misma cuenta, sin eval, con variables: conDatos('(nota_1+nota_2)/2', {nota_1: 8, nota_2: 7}) · conDatos('sen(x)', {x: 0.5}, 'rad')
+  conDatos: function(expr, vars, modo){ const m = _modo; _vars = vars || {}; if (modo === 'deg' || modo === 'rad') _modo = modo; try { return _calcular(expr); } finally { _vars = null; _modo = m; } },
   modo: function(m){ if (m === 'deg' || m === 'rad') _modo = m; return _modo; }
 };
 };
-if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("calcular", "1.2", fabrica);
+if (typeof window !== 'undefined' && typeof window.__atomoNubeLlega === 'function') window.__atomoNubeLlega("calcular", "1.3", fabrica);
 else if (typeof module !== 'undefined' && module.exports) module.exports = fabrica;
 })();

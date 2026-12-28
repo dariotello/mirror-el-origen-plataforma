@@ -2,13 +2,15 @@
   "name": "autoensamble",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.0",
+  "version": "1.1",
   "estado": "despierto",
   "codigo": "nube/atomos/autoensamble/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_v50.js",
-    "pruebas/navegador/t_1215.js"
+    "pruebas/navegador/t_1215.js",
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
   ],
   "nombre": "Autoensamble (átomo lógico)",
   "clase": "lógica",
@@ -43,7 +45,7 @@
   },
   "limites": [
     "El modelo solo elige átomos y enlaces; la app valida y arma.",
-    "Una llamada al motor por pedido; sin motor, lo dice."
+    "Un pedido inequívoco que el motor contesta mal se reintenta UNA vez; si falla, se dice."
   ],
   "eventos": [],
   "metodos": [
