@@ -2,13 +2,15 @@
   "name": "exportar",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.0",
+  "version": "1.1",
   "estado": "despierto",
   "codigo": "nube/atomos/exportar/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_v50.js",
-    "pruebas/navegador/t_1215.js"
+    "pruebas/navegador/t_1215.js",
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
   ],
   "nombre": "Exportar a la compu (átomo lógico)",
   "clase": "lógica",

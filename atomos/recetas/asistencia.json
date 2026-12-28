@@ -1,0 +1,66 @@
+{
+ "id": "asistencia",
+ "version": "1.0",
+ "nombre": "✅ Lista de asistencia",
+ "description": "Nombres con casilla y el conteo de presentes.",
+ "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?(?:lista|planilla|registro)\\s+de\\s+(?:asistencias?|presentes)(?:\\s+(?:para|de)\\s+(?:la\\s+|mi\\s+|el\\s+)?(?:clase|curso|escuela|taller|grupo))?\\s*[.!?]*\\s*$",
+ "atomos": [
+  "superficie",
+  "campo",
+  "boton",
+  "lista",
+  "estadistica",
+  "texto"
+ ],
+ "pantalla": [
+  {
+   "id": "nombre",
+   "atomo": "campo",
+   "props": {
+    "placeholder": "Nombre y Enter"
+   }
+  },
+  {
+   "id": "sumar",
+   "atomo": "boton",
+   "props": {
+    "texto": "＋ agregar"
+   }
+  },
+  {
+   "id": "alumnos",
+   "atomo": "lista",
+   "props": {
+    "casillas": true
+   }
+  },
+  {
+   "id": "resumen",
+   "atomo": "texto",
+   "props": {}
+  }
+ ],
+ "enlaces": [
+  {
+   "cuando": "nombre.enter",
+   "tomar": "nombre",
+   "entregar_a": "alumnos",
+   "metodo": "agregar",
+   "limpiar": true
+  },
+  {
+   "cuando": "sumar.toca",
+   "tomar": "nombre",
+   "entregar_a": "alumnos",
+   "metodo": "agregar",
+   "limpiar": true
+  },
+  {
+   "cuando": "alumnos.cambia",
+   "tomar": "alumnos",
+   "pasar_por": "estadistica",
+   "entregar_a": "resumen",
+   "metodo": "poner"
+  }
+ ]
+}

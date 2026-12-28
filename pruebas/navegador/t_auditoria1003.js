@@ -1,3 +1,4 @@
+/* v60 (27/12/2026): el badge subió a v60 por orden de Darío del 15/12 (compuerta medida en t_1227.js); esta prueba ahora mira la v60. */
 /* v50 (15/12/2026): el badge subió a v50 por orden de Darío del 14/12 (compuerta medida en t_1215.js); esta prueba ahora mira la v50. */
 // t_auditoria1003.js — la auditoría COMPLETA de Darío del 3/10/2026, con sus frases EXACTAS, en navegador real.
 // Uso: FILE=ruta/a/PLATAFORMA/index.html node t_auditoria1003.js
@@ -17,7 +18,7 @@ const CFG = { appName:'MANIFIESTOS', perfil:{ nombre:'ATIS' }, modos:{ mirror:'A
     rq=await mandar(h,'SEGURIDAD DE LA APP?',1500); u=await ultimo(h);
     t('«¿seguridad de la app?» → dato fijo honesto: NO «solo vos tenés acceso»', rq.length===0 && /no te voy a decir que «solo vos» accedés/.test(u) && /TU Firebase/.test(u), u.slice(0,200));
     rq=await mandar(h,'COMO ESTAS? QUIEN ERES TÚ? CON QUIEN ESTOY HABLANDO? QUE VERSIÓN ERES? ERES MEJOR QUE LAS ANTERIORES?',2500); u=await ultimo(h);
-    t('identidad + versión: «soy MANIFIESTOS… extensión digital de ATIS» y «v50 · build» (v50 desde el 15/12)', /soy «MANIFIESTOS», una entidad digital [—-] la extensión digital de «ATIS»/.test(u) && /Mi versión: soy la v50 · build/.test(u), u.slice(0,300));
+    t('identidad + versión: «soy MANIFIESTOS… extensión digital de ATIS» y «v60 · build» (v60 desde el 27/12)', /soy «MANIFIESTOS», una entidad digital [—-] la extensión digital de «ATIS»/.test(u) && /Mi versión: soy la v60 · build/.test(u), u.slice(0,300));
     t('  …y lo que el modelo dijera de «estás hablando con ATIS» se descarta', !/Estás hablando con ATIS/.test(u));
     t('  …al modelo solo le llegó «COMO ESTAS»', rq.length>0 && /PREGUNTA: COMO ESTAS\s*$/.test(JSON.parse(rq[rq.length-1].body).messages.slice(-1)[0].content), rq.length && JSON.parse(rq[rq.length-1].body).messages.slice(-1)[0].content.slice(-80));
     t('sin errores JS (1)', !(h.page._pe||[]).length && !(await h.page.evaluate(()=>window.__errores.length)), h.page._pe);

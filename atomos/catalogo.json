@@ -8,23 +8,25 @@
    "description": "Ensambla una herramienta desde una receta JSON (del catálogo, escrita por el motor en el autoensamble, guardada o bajada a la compu) validada contra las fichas, y la devuelve lista para mostrar, bajar y desarmar.",
    "tipo": "átomo",
    "clase": "lógica",
-   "version": "1.1",
+   "version": "1.2",
    "estado": "despierto",
    "dormible": false,
    "eventos": [],
    "metodos": [
     "armar",
     "armarReceta",
-    "validar"
+    "validar",
+    "conectar"
    ],
    "limites": [
     "La receta describe la pantalla y los enlaces; no trae código.",
     "Topes: 12 átomos, 14 piezas, 16 enlaces, 9000 caracteres; props solo las que declara la ficha, con datos planos.",
-    "No usa átomos marcados en_recetas: false."
+    "No usa átomos marcados en_recetas: false.",
+    "Entre herramientas solo pasan datos (texto), del átomo que declara da_datos al que declara recibe_datos: nunca código."
    ],
    "archivo": "armador.js",
-   "huella": "6501cad564439e6e1d7eb1e7584483ab",
-   "bytes": 6769,
+   "huella": "0a1447db7af27b7bd8304765c9ecc0b1",
+   "bytes": 9016,
    "en_recetas": false
   },
   {
@@ -34,7 +36,7 @@
    "description": "⭐ Le pide al motor una receta JSON con SOLO los átomos del catálogo para una herramienta que no está en las recetas, y la entrega para que el armador la valide contra las fichas y la arme. Si falta un átomo, lo dice.",
    "tipo": "átomo",
    "clase": "lógica",
-   "version": "1.0",
+   "version": "1.1",
    "estado": "despierto",
    "dormible": false,
    "eventos": [],
@@ -47,11 +49,11 @@
    ],
    "limites": [
     "El modelo solo elige átomos y enlaces; la app valida y arma.",
-    "Una llamada al motor por pedido; sin motor, lo dice."
+    "Un pedido inequívoco que el motor contesta mal se reintenta UNA vez; si falla, se dice."
    ],
    "archivo": "autoensamble.js",
-   "huella": "a7f996287636419c054ac10c32a8e4d3",
-   "bytes": 8052,
+   "huella": "c5ca824f7f3bc382e5d8cd8556fe55cd",
+   "bytes": 11579,
    "en_recetas": false
   },
   {
@@ -85,12 +87,13 @@
    "description": "Resuelve una cuenta con el código, sin el modelo y sin eval: + − × ÷ ^ % !, paréntesis, π y e, sen/cos/tan y sus inversas, log, ln, raíz y abs; ángulos en DEG o RAD.",
    "tipo": "átomo",
    "clase": "lógica",
-   "version": "1.2",
+   "version": "1.3",
    "estado": "despierto",
    "dormible": false,
    "eventos": [],
    "metodos": [
-    "ejecutar"
+    "ejecutar",
+    "conDatos"
    ],
    "limites": [
     "Sin unidades ni variables, todavía (graficar una función es otro átomo).",
@@ -99,8 +102,8 @@
     "Un indefinido (tan 90°, log de un negativo, 0÷0) se dice como tal; «No entiendo» es solo para lo ilegible."
    ],
    "archivo": "calcular.js",
-   "huella": "31f920bd24bf41cb27f61c46a9abbd26",
-   "bytes": 7404
+   "huella": "4ae1a8c15191925b423064ecf997edd4",
+   "bytes": 8843
   },
   {
    "id": "campo",
@@ -135,7 +138,7 @@
    "id": "contador",
    "nombre": "Contador (átomo de pantalla)",
    "name": "contador",
-   "description": "Un número con «−», «＋» y «↺». Evento «cambia»; métodos valor, poner (un número) y limpiar (vuelve al inicio).",
+   "description": "Un número que YA TRAE sus botones «−», «＋» y «↺»: no le agregues botones. Evento «cambia»; métodos valor, poner (un número) y limpiar (vuelve al inicio).",
    "tipo": "átomo",
    "clase": "pantalla",
    "version": "1.0",
@@ -160,7 +163,11 @@
     "inicio": "número inicial (0)",
     "paso": "de a cuánto suma (1)",
     "minimo": "número mínimo (sin tope si no está)"
-   }
+   },
+   "trae": [
+    "limpiar",
+    "poner"
+   ]
   },
   {
    "id": "convertir",
@@ -187,10 +194,10 @@
    "id": "cronometro",
    "nombre": "Cronómetro (átomo de pantalla)",
    "name": "cronometro",
-   "description": "Un reloj que cuenta hacia adelante (cronómetro, con «⏱ vuelta») o hacia atrás (temporizador). Eventos «vuelta» y «termina»; métodos valor (lo que marca, «01:23,4»), iniciar, pausar, reiniciar.",
+   "description": "Un reloj que cuenta hacia adelante o hacia atrás (temporizador). YA TRAE sus botones iniciar/pausa, reiniciar y vuelta: no le agregues botones. Eventos «vuelta» y «termina»; métodos valor (lo que marca), iniciar, pausar, reiniciar.",
    "tipo": "átomo",
    "clase": "pantalla",
-   "version": "1.0",
+   "version": "1.1",
    "estado": "despierto",
    "dormible": false,
    "eventos": [
@@ -208,12 +215,17 @@
     "Se apaga solo al desarmar."
    ],
    "archivo": "cronometro.js",
-   "huella": "792e4e3965a0d4904374b009e9ad6f95",
+   "huella": "60f9525d47d3dcc043accb9012931511",
    "bytes": 3969,
    "props": {
     "regresiva_seg": "número de segundos: si está, cuenta hacia atrás (temporizador); si no, cronómetro",
     "rotulo": "texto corto arriba del reloj"
-   }
+   },
+   "trae": [
+    "iniciar",
+    "pausar",
+    "reiniciar"
+   ]
   },
   {
    "id": "dato_agenda",
@@ -269,7 +281,8 @@
    "props": {
     "placeholder": "texto de ayuda cuando está vacío",
     "renglones": "alto en renglones (3 a 20)"
-   }
+   },
+   "da_datos": true
   },
   {
    "id": "estadistica",
@@ -278,7 +291,7 @@
    "description": "Resume una lista con el código: cuántos ítems, cuántos marcados ☑ (asistencia) y, si los renglones traen números («Ana 8»), promedio, mínimo, máximo y suma. Método ejecutar(texto de la lista).",
    "tipo": "átomo",
    "clase": "lógica",
-   "version": "1.0",
+   "version": "1.1",
    "estado": "despierto",
    "dormible": false,
    "eventos": [],
@@ -289,8 +302,8 @@
     "Toma el último número de cada renglón."
    ],
    "archivo": "estadistica.js",
-   "huella": "dc858aaa70bb50ead8672c383d97ee8e",
-   "bytes": 2597
+   "huella": "d306eca52a5dcbac01d30f34d2dcb992",
+   "bytes": 3666
   },
   {
    "id": "exportar",
@@ -299,7 +312,7 @@
    "description": "💾 Arma un archivo HTML autocontenido con la herramienta (su receta, sus átomos y el armador) que funciona solo con doble clic, sin internet (CSP sin red). La app no guarda copia.",
    "tipo": "átomo",
    "clase": "lógica",
-   "version": "1.0",
+   "version": "1.1",
    "estado": "despierto",
    "dormible": false,
    "eventos": [],
@@ -312,9 +325,44 @@
     "Lo escrito en la herramienta no viaja en el archivo (se baja la herramienta vacía)."
    ],
    "archivo": "exportar.js",
-   "huella": "04c640d5c7fc7be4b751aab858ed1c9d",
-   "bytes": 4693,
+   "huella": "9f5b5935cc07d6817d33c94292b12450",
+   "bytes": 5190,
    "en_recetas": false
+  },
+  {
+   "id": "grafico",
+   "nombre": "Gráfico (átomo de pantalla)",
+   "name": "grafico",
+   "description": "Dibuja lo que le entregan con poner: el valor de una tabla o lista (barras; puntos x-y si hay dos columnas de números) o, con tipo \"funcion\", una función de x como sen(x). Métodos poner y limpiar.",
+   "tipo": "átomo",
+   "clase": "pantalla",
+   "version": "1.0",
+   "estado": "despierto",
+   "dormible": false,
+   "eventos": [],
+   "metodos": [
+    "poner",
+    "limpiar"
+   ],
+   "limites": [
+    "Una serie por vez (con selector si hay varias).",
+    "Hasta 40 barras.",
+    "La función la evalúa «calcular»: donde no existe, la línea se corta."
+   ],
+   "archivo": "grafico.js",
+   "huella": "bba17ccbf7f2164a85c250a1d01f0a06",
+   "bytes": 16938,
+   "props": {
+    "tipo": "auto | puntos | funcion",
+    "funcion": "función inicial, ej. \"x^2\" (solo tipo funcion)",
+    "desde": "x inicial (-10)",
+    "hasta": "x final (10)",
+    "angulos": "rad (de fábrica) | deg"
+   },
+   "usa": [
+    "calcular"
+   ],
+   "recibe_datos": "poner"
   },
   {
    "id": "interruptor",
@@ -369,7 +417,8 @@
    "bytes": 3094,
    "props": {
     "casillas": "true = cada ítem con casilla ☐/☑ (asistencia, control)"
-   }
+   },
+   "da_datos": true
   },
   {
    "id": "plantillas_tramite",
@@ -402,21 +451,60 @@
    "description": "El papel donde se arma una herramienta en la conversación: título, «💾 a mi compu», «✕ desarmar» y una nota. Lo usan todas las recetas.",
    "tipo": "átomo",
    "clase": "pantalla",
-   "version": "1.1",
+   "version": "1.2",
    "estado": "despierto",
    "dormible": false,
    "eventos": [],
    "metodos": [],
    "limites": [
-    "Una herramienta por vez: armar otra desarma la anterior."
+    "Dice de qué herramienta recibe datos, con «✂ desconectar»."
    ],
    "archivo": "superficie.js",
-   "huella": "68dfe5100508fca108933c5f90f213f5",
-   "bytes": 3144,
+   "huella": "cede57e73d958aa68898b57171230762",
+   "bytes": 4037,
    "rol": "superficie",
    "props": {
     "(la pone el armador)": "título y nota; la receta no le pasa props"
    }
+  },
+  {
+   "id": "tabla",
+   "nombre": "Tabla con cálculos (átomo de pantalla)",
+   "name": "tabla",
+   "description": "Planilla con columnas y cálculo por fila (cuenta, promedio, suma) y total al pie. Ya trae «＋ fila» y ✕. Evento «cambia»; métodos valor (filas para grafico/word/estadistica), agregar y vaciar.",
+   "tipo": "átomo",
+   "clase": "pantalla",
+   "version": "1.0",
+   "estado": "despierto",
+   "dormible": false,
+   "eventos": [
+    "cambia"
+   ],
+   "metodos": [
+    "valor",
+    "agregar",
+    "vaciar"
+   ],
+   "limites": [
+    "Hasta 8 columnas y 200 filas.",
+    "Una celda vacía no vale cero."
+   ],
+   "archivo": "tabla.js",
+   "huella": "14a98ce98a243399f31f8cda56be6b11",
+   "bytes": 10859,
+   "props": {
+    "columnas": "lista de {nombre, tipo: texto|numero|casilla|cuenta|promedio|suma, cuenta: \"(largo*ancho)/2\" con los nombres en minúscula y _ (solo en tipo cuenta)}",
+    "filas": "filas vacías al empezar (3)",
+    "pie": "promedio | suma: total de cada columna abajo"
+   },
+   "usa": [
+    "calcular"
+   ],
+   "trae": [
+    "agregar",
+    "vaciar"
+   ],
+   "da_datos": true
   },
   {
    "id": "teclado",
@@ -469,9 +557,62 @@
    "props": {
     "texto": "texto inicial (puede ir vacío)"
    }
+  },
+  {
+   "id": "word",
+   "nombre": "Informe Word (átomo de pantalla)",
+   "name": "word",
+   "description": "Un informe con título, texto y los datos de otra pieza; ya trae su botón «⬇ bajar Word» que baja un .docx de verdad. Métodos poner (datos, van como tabla), agregar (suma texto), valor, limpiar.",
+   "tipo": "átomo",
+   "clase": "pantalla",
+   "version": "1.0",
+   "estado": "despierto",
+   "dormible": false,
+   "eventos": [],
+   "metodos": [
+    "poner",
+    "agregar",
+    "valor",
+    "limpiar"
+   ],
+   "limites": [
+    "No es el programa Word: es un archivo con su formato.",
+    "Texto, subtítulos, puntos y una tabla; todavía no lleva imágenes ni el gráfico."
+   ],
+   "archivo": "word.js",
+   "huella": "2b1178c95951deac2ef48337905d5095",
+   "bytes": 12113,
+   "props": {
+    "titulo": "título inicial",
+    "placeholder": "ayuda del texto"
+   },
+   "usa": [
+    "estadistica"
+   ],
+   "trae": [
+    "limpiar"
+   ],
+   "recibe_datos": "poner"
   }
  ],
  "recetas": [
+  {
+   "id": "asistencia",
+   "nombre": "✅ Lista de asistencia",
+   "description": "Nombres con casilla y el conteo de presentes.",
+   "version": "1.0",
+   "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?(?:lista|planilla|registro)\\s+de\\s+(?:asistencias?|presentes)(?:\\s+(?:para|de)\\s+(?:la\\s+|mi\\s+|el\\s+)?(?:clase|curso|escuela|taller|grupo))?\\s*[.!?]*\\s*$",
+   "atomos": [
+    "superficie",
+    "campo",
+    "boton",
+    "lista",
+    "estadistica",
+    "texto"
+   ],
+   "archivo": "recetas/asistencia.json",
+   "huella": "da3b778d52576b0a4ad504ebd3d6a540"
+  },
   {
    "id": "calculadora",
    "nombre": "🧮 Calculadora",
@@ -507,6 +648,68 @@
    "huella": "cef0aaf9bf61b8926e2662ae497d1057"
   },
   {
+   "id": "graficador",
+   "nombre": "📈 Graficador de funciones",
+   "description": "Escribís una función de x y la dibuja.",
+   "version": "1.0",
+   "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?(?:graficador(?:a)?(?:\\s+de\\s+funci[oó]n(?:es)?)?|gr[aá]fic[oa]\\s+de\\s+(?:una\\s+)?funci[oó]n(?:es)?)\\s*[.!?]*\\s*$",
+   "atomos": [
+    "superficie",
+    "campo",
+    "boton",
+    "grafico",
+    "calcular"
+   ],
+   "archivo": "recetas/graficador.json",
+   "huella": "3b02cec042a9bb53edb1d581bf48f88e"
+  },
+  {
+   "id": "grafico",
+   "nombre": "📈 Gráfico",
+   "description": "Una tabla y su gráfico; si hay otra herramienta con datos, se conecta con ella.",
+   "version": "1.0",
+   "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?gr[aá]fic[oa](?:\\s+de\\s+(?:barras|puntos|l[ií]neas?))?(?:\\s+(?:con|de|para)\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,3})?\\s*[.!?]*\\s*$",
+   "atomos": [
+    "superficie",
+    "tabla",
+    "grafico",
+    "calcular"
+   ],
+   "archivo": "recetas/grafico.json",
+   "huella": "93acb6103c6e5d1971ed5ca70baeb537",
+   "pide_con_datos": "^\\s*(?:grafic[aá](?:me)?(?:lo|la|los|las)|grafic[aá](?:me)?\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,4})\\s*[.!?]*\\s*$",
+   "con_datos": "grafico_conectado"
+  },
+  {
+   "id": "grafico_conectado",
+   "nombre": "📈 Gráfico",
+   "description": "El gráfico de los datos de otra herramienta armada.",
+   "version": "1.0",
+   "pide": "(?!)",
+   "atomos": [
+    "superficie",
+    "grafico",
+    "calcular"
+   ],
+   "archivo": "recetas/grafico_conectado.json",
+   "huella": "5c86dc95366e9918ef9730600bb7b89d"
+  },
+  {
+   "id": "informe_word",
+   "nombre": "📄 Informe en Word",
+   "description": "Título, texto y los datos de otra herramienta, y baja un .docx.",
+   "version": "1.0",
+   "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?(?:(?:informe|documento|reporte|acta)\\s+(?:en|de)\\s+(?:formato\\s+)?word|(?<=un\\s+)word)(?:\\s+(?:con|de|para)\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,3})?\\s*[.!?]*\\s*$",
+   "atomos": [
+    "superficie",
+    "word",
+    "estadistica"
+   ],
+   "archivo": "recetas/informe_word.json",
+   "huella": "0edef7e647420e08ffd7a1aacaf76417",
+   "pide_con_datos": "^\\s*(?:(?:pas[aá]|llev[aá]|export[aá]|mand[aá]|baj[aá])(?:me)?(?:lo|la|los|las)?(?:\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,3})?\\s+(?:a|en|al)\\s+(?:un\\s+)?word)\\s*[.!?]*\\s*$"
+  },
+  {
    "id": "lista",
    "nombre": "📝 Lista de tareas",
    "description": "Una lista para anotar tareas o compras, tacharlas y quitarlas.",
@@ -520,6 +723,20 @@
    ],
    "archivo": "recetas/lista.json",
    "huella": "fd4542492f2289c0d2114712b2f575c1"
+  },
+  {
+   "id": "planilla_notas",
+   "nombre": "📊 Planilla de notas",
+   "description": "Alumnos con dos notas, promedio por alumno y del curso.",
+   "version": "1.0",
+   "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?planilla\\s+de\\s+(?:notas|calificaciones)(?:\\s+con\\s+promedios?)?\\s*[.!?]*\\s*$",
+   "atomos": [
+    "superficie",
+    "tabla",
+    "calcular"
+   ],
+   "archivo": "recetas/planilla_notas.json",
+   "huella": "71111ccb9f5ac5085870070a40fbe03f"
   }
  ]
 }

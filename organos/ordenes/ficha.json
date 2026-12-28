@@ -4,7 +4,7 @@
   "nombre": "Divisor de órdenes",
   "tipo": "órgano",
   "se_ensambla_en": "núcleo",
-  "version": "1.0",
+  "version": "1.1",
   "proposito": "Que un mensaje con varias órdenes («Me pasás el mail de Laura? armame una calculadora, armame una lista de tareas, DORMÍ PIEZA AGENDA,¿qué piezas tenés?») se cumpla entero y en orden, sin que el modelo invente lo que no hizo.",
   "disparadores": [
     "un mensaje con dos o más partes (separadas por ¿ ? ! ; , o «y armame…») donde al menos una es una orden de la app",
@@ -44,7 +44,8 @@
     "La coma entre números no corta («2,3 + 3,4»)."
   ],
   "banco": [
-    "pruebas/navegador/t_1201.js"
+    "pruebas/navegador/t_1201.js",
+    "pruebas/navegador/t_1227.js"
   ],
   "estado": "despierto",
   "codigo": "organos/ordenes/codigo.js",

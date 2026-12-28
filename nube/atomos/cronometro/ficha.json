@@ -2,17 +2,19 @@
   "name": "cronometro",
   "tipo": "átomo",
   "vive_en": "nube",
-  "version": "1.0",
+  "version": "1.1",
   "estado": "despierto",
   "codigo": "nube/atomos/cronometro/codigo.js",
   "dormible": false,
   "banco": [
     "pruebas/bancos/TEST_v50.js",
-    "pruebas/navegador/t_1215.js"
+    "pruebas/navegador/t_1215.js",
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
   ],
   "nombre": "Cronómetro (átomo de pantalla)",
   "clase": "pantalla",
-  "description": "Un reloj que cuenta hacia adelante (cronómetro, con «⏱ vuelta») o hacia atrás (temporizador). Eventos «vuelta» y «termina»; métodos valor (lo que marca, «01:23,4»), iniciar, pausar, reiniciar.",
+  "description": "Un reloj que cuenta hacia adelante o hacia atrás (temporizador). YA TRAE sus botones iniciar/pausa, reiniciar y vuelta: no le agregues botones. Eventos «vuelta» y «termina»; métodos valor (lo que marca), iniciar, pausar, reiniciar.",
   "proposito": "Medir o limitar tiempos (una clase, una exposición, una prueba, un ejercicio) sin código nuevo.",
   "disparadores": [
     "recetas que miden tiempo («un cronómetro para la clase», «un temporizador de 5 minutos»)"
@@ -55,5 +57,10 @@
   "props": {
     "regresiva_seg": "número de segundos: si está, cuenta hacia atrás (temporizador); si no, cronómetro",
     "rotulo": "texto corto arriba del reloj"
-  }
+  },
+  "trae": [
+    "iniciar",
+    "pausar",
+    "reiniciar"
+  ]
 }

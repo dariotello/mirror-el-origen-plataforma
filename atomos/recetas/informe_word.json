@@ -1,0 +1,23 @@
+{
+ "id": "informe_word",
+ "version": "1.0",
+ "nombre": "📄 Informe en Word",
+ "description": "Título, texto y los datos de otra herramienta, y baja un .docx.",
+ "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?(?:(?:informe|documento|reporte|acta)\\s+(?:en|de)\\s+(?:formato\\s+)?word|(?<=un\\s+)word)(?:\\s+(?:con|de|para)\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,3})?\\s*[.!?]*\\s*$",
+ "pide_con_datos": "^\\s*(?:(?:pas[aá]|llev[aá]|export[aá]|mand[aá]|baj[aá])(?:me)?(?:lo|la|los|las)?(?:\\s+(?:es[oae]s?|est[oae]s?|los|las?|el|mis?)(?:\\s+[\\wáéíóúñ]+){0,3})?\\s+(?:a|en|al)\\s+(?:un\\s+)?word)\\s*[.!?]*\\s*$",
+ "atomos": [
+  "superficie",
+  "word",
+  "estadistica"
+ ],
+ "pantalla": [
+  {
+   "id": "informe",
+   "atomo": "word",
+   "props": {
+    "titulo": "Informe"
+   }
+  }
+ ],
+ "enlaces": []
+}

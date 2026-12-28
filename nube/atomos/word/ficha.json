@@ -1,0 +1,62 @@
+{
+  "name": "word",
+  "tipo": "átomo",
+  "vive_en": "nube",
+  "version": "1.0",
+  "estado": "despierto",
+  "codigo": "nube/atomos/word/codigo.js",
+  "dormible": false,
+  "banco": [
+    "pruebas/bancos/TEST_v60.js",
+    "pruebas/navegador/t_1227.js"
+  ],
+  "clase": "pantalla",
+  "herramientas": [
+    "el DOM del navegador"
+  ],
+  "permisos": {
+    "lee": [],
+    "escribe": [
+      "solo su propio pedacito de pantalla, dentro de la herramienta armada"
+    ],
+    "propone": [],
+    "nunca": [
+      "ejecutar código que venga del modelo o de la receta",
+      "guardar nada fuera de la herramienta"
+    ]
+  },
+  "nombre": "Informe Word (átomo de pantalla)",
+  "description": "Un informe con título, texto y los datos de otra pieza; ya trae su botón «⬇ bajar Word» que baja un .docx de verdad. Métodos poner (datos, van como tabla), agregar (suma texto), valor, limpiar.",
+  "proposito": "Llevarse lo cargado como un archivo Word, sin servidor ni librerías (orden de Darío del 21/11).",
+  "disparadores": [
+    "recetas de informes: «un informe en Word», «pasá la asistencia a Word»"
+  ],
+  "entradas": [
+    "el título, el texto y los datos de otra pieza"
+  ],
+  "salidas": [
+    "un archivo .docx"
+  ],
+  "limites": [
+    "No es el programa Word: es un archivo con su formato.",
+    "Texto, subtítulos, puntos y una tabla; todavía no lleva imágenes ni el gráfico."
+  ],
+  "eventos": [],
+  "metodos": [
+    "poner",
+    "agregar",
+    "valor",
+    "limpiar"
+  ],
+  "props": {
+    "titulo": "título inicial",
+    "placeholder": "ayuda del texto"
+  },
+  "usa": [
+    "estadistica"
+  ],
+  "trae": [
+    "limpiar"
+  ],
+  "recibe_datos": "poner"
+}

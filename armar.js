@@ -139,9 +139,13 @@ const nubeArchivos = {};   // ruta relativa → Buffer
     const e = { id, nombre: fi.nombre, name: fi.name, description: fi.description, tipo: fi.tipo || 'átomo', clase: fi.clase, version: fi.version,
       estado: fi.estado, dormible: fi.dormible === true, eventos: fi.eventos || [], metodos: fi.metodos || [], limites: fi.limites || [],
       archivo: id + '.js', huella: md5(env), bytes: env.length };
-    ['rol', 'se_ensambla_en', 'pista', 'aviso_si', 'props'].forEach(k => { if (fi[k]) e[k] = fi[k]; });
+    ['rol', 'se_ensambla_en', 'pista', 'aviso_si', 'props', 'usa', 'trae', 'da_datos', 'recibe_datos'].forEach(k => { if (fi[k]) e[k] = fi[k]; });
     if (fi.en_recetas === false) e.en_recetas = false;   // v50: el armador, el exportador, el autoensamble… no van dentro de una receta
     cat.atomos.push(e);
+    // v60: lo que un átomo «usa» tiene que ser un átomo lógico de la nube, y «recibe_datos» un método suyo
+    (fi.usa || []).forEach(u => { if (!fs.existsSync(path.join(dA, u, 'ficha.json')) || JSON.parse(fs.readFileSync(path.join(dA, u, 'ficha.json'), 'utf8')).clase !== 'lógica') fallas.push('átomo de la nube «' + id + '»: usa «' + u + '», que no es un átomo lógico de la nube'); });
+    if (fi.recibe_datos && (fi.metodos || []).indexOf(fi.recibe_datos) < 0) fallas.push('átomo de la nube «' + id + '»: recibe_datos no es un método suyo');
+    if (fi.da_datos && ((fi.metodos || []).indexOf('valor') < 0 || (fi.eventos || []).indexOf('cambia') < 0)) fallas.push('átomo de la nube «' + id + '»: da_datos necesita el método valor y el evento cambia');
   }
   const porId = {}; cat.atomos.forEach(a => porId[a.id] = a);
   for (const f of (fs.existsSync(dR) ? fs.readdirSync(dR).filter(f => /\.json$/.test(f)).sort() : [])){
@@ -149,8 +153,9 @@ const nubeArchivos = {};   // ruta relativa → Buffer
     const mal = m => fallas.push('receta «' + f + '»: ' + m);
     if (!rc.id || rc.id + '.json' !== f) mal('el id tiene que ser el nombre del archivo');
     if (!rc.nombre || !rc.pide || !Array.isArray(rc.atomos) || !rc.atomos.length) mal('le falta nombre, pide o atomos');
-    try { new RegExp(rc.pide, 'i'); } catch (e) { mal('«pide» no es una expresión válida'); }
+    try { new RegExp(rc.pide, 'i'); new RegExp(rc.pide_con_datos || '', 'i'); } catch (e) { mal('«pide» no es una expresión válida'); }
     (rc.atomos || []).forEach(a => { if (!porId[a]) mal('usa el átomo «' + a + '», que no está en el catálogo (no se inventan átomos)'); });
+    (rc.atomos || []).forEach(a => ((porId[a] || {}).usa || []).forEach(u => { if (rc.atomos.indexOf(u) < 0) mal('«' + a + '» usa «' + u + '» y la receta no lo trae'); }));
     if ((rc.atomos || []).indexOf('superficie') < 0) mal('toda herramienta se arma sobre «superficie»');
     const ids = {};
     (rc.pantalla || []).forEach(p => { if (!/^[a-z_][a-z0-9_]*$/.test(p.id || '') || ids[p.id]) mal('pieza de pantalla con id raro o repetido: ' + p.id); ids[p.id] = p.atomo;
@@ -162,7 +167,7 @@ const nubeArchivos = {};   // ruta relativa → Buffer
       if (!ids[en.entregar_a] || porId[ids[en.entregar_a]].metodos.indexOf(en.metodo || 'poner') < 0) mal('enlace ' + (k + 1) + ': «' + en.entregar_a + '» no tiene el método «' + (en.metodo || 'poner') + '»'); });
     const b = Buffer.from(JSON.stringify(rc, null, 1) + '\n', 'utf8');
     nubeArchivos['atomos/recetas/' + f] = b;
-    cat.recetas.push({ id: rc.id, nombre: rc.nombre, description: rc.description || '', version: rc.version || '', pide: rc.pide, atomos: rc.atomos, archivo: 'recetas/' + f, huella: md5(b) });
+    cat.recetas.push(Object.assign({ id: rc.id, nombre: rc.nombre, description: rc.description || '', version: rc.version || '', pide: rc.pide, atomos: rc.atomos, archivo: 'recetas/' + f, huella: md5(b) }, rc.pide_con_datos ? { pide_con_datos: rc.pide_con_datos } : {}, rc.con_datos ? { con_datos: rc.con_datos } : {}));
   }
   nubeArchivos['atomos/catalogo.json'] = Buffer.from(JSON.stringify(cat, null, 1) + '\n', 'utf8');
 })();

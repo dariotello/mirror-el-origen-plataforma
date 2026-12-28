@@ -1,0 +1,41 @@
+{
+  "id": "planilla_notas",
+  "version": "1.0",
+  "nombre": "📊 Planilla de notas",
+  "description": "Alumnos con dos notas, promedio por alumno y del curso.",
+  "pide": "^\\s*(?:che,?\\s*)?(?:arm[aá](?:me)?|abr[ií](?:me)?|tra[eé](?:me)?|cre[aá](?:me)?|quiero|necesito|dame|hac[eé]me)\\s+(?:una?\\s+|la\\s+|el\\s+)?planilla\\s+de\\s+(?:notas|calificaciones)(?:\\s+con\\s+promedios?)?\\s*[.!?]*\\s*$",
+  "atomos": [
+    "superficie",
+    "tabla",
+    "calcular"
+  ],
+  "pantalla": [
+    {
+      "id": "notas",
+      "atomo": "tabla",
+      "props": {
+        "columnas": [
+          {
+            "nombre": "Alumno",
+            "tipo": "texto"
+          },
+          {
+            "nombre": "Nota 1",
+            "tipo": "numero"
+          },
+          {
+            "nombre": "Nota 2",
+            "tipo": "numero"
+          },
+          {
+            "nombre": "Promedio",
+            "tipo": "promedio"
+          }
+        ],
+        "filas": 4,
+        "pie": "promedio"
+      }
+    }
+  ],
+  "enlaces": []
+}

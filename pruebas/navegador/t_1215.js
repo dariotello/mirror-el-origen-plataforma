@@ -1,3 +1,5 @@
+/* v60 (27/12/2026): «lista de asistencia» y «planilla de notas» pasaron al CATÁLOGO (ya no le preguntan al motor), así que acá el autoensamble se
+   mide con «lista de invitados» y «planilla de puntajes». La frase de Darío se prueba en t_1227.js. */
 // t_1215.js — build 2026-12-15.1 · LA v50: «QUE VUELE». Darío (14/12, exacto): «NECESITO QUE PASEMOS A LA V50, QUE VUELE LITERALMENTE
 // ES HORA QUE SE TOME EN SERIO, YA NO ES UN JUGUETE ES UNA APP DE BANGUARDIA, SE ENTENDIÓ!»
 // Compuerta (claude/LEER_PRIMERO_ORDEN_DARIO_14-12_PLATAFORMA_v50.md), medida acá en Chromium:
@@ -17,7 +19,7 @@ function t(n, c, d){ if (c){ ok++; console.log('  ✅ ' + n); } else { mal++; co
 const CORS = { 'access-control-allow-origin':'*' };
 const J = o => JSON.stringify(o);
 const RESP = {
-  'armame una lista de asistencia': '```json\n' + J({ id:'lista_asistencia', nombre:'✅ Lista de asistencia', atomos:['superficie','campo','boton','lista','texto','estadistica'],
+  'armame una lista de invitados': '```json\n' + J({ id:'lista_invitados', nombre:'✅ Lista de invitados', atomos:['superficie','campo','boton','lista','texto','estadistica'],
     pantalla:[{ id:'nombre', atomo:'campo', props:{ placeholder:'Nombre del alumno y Enter' } }, { id:'sumar', atomo:'boton', props:{ texto:'＋ agregar' } }, { id:'alumnos', atomo:'lista', props:{ casillas:true } }, { id:'resumen', atomo:'texto', props:{ texto:'' } }],
     enlaces:[{ cuando:'nombre.enter', tomar:'nombre', entregar_a:'alumnos', metodo:'agregar', limpiar:true }, { cuando:'sumar.toca', tomar:'nombre', entregar_a:'alumnos', metodo:'agregar', limpiar:true },
       { cuando:'alumnos.cambia', tomar:'alumnos', pasar_por:'estadistica', entregar_a:'resumen', metodo:'poner' }] }) + '\n```',
@@ -27,7 +29,7 @@ const RESP = {
   'armame un conversor de unidades': J({ id:'conversor', nombre:'📏 Conversor de unidades', atomos:['superficie','campo','boton','texto','convertir'],
     pantalla:[{ id:'superficie', atomo:'superficie' }, { id:'medida', atomo:'campo', props:{ placeholder:'Ej.: 5 km a mi · 30 °C a °F' } }, { id:'ir', atomo:'boton', props:{ texto:'convertir' } }, { id:'res', atomo:'texto', props:{} }],   // metió superficie en la pantalla
     enlaces:[{ cuando:'ir.toca', tomar:'medida', pasar_por:'convertir', entregar_a:'res' }, { cuando:'medida.enter', tomar:'medida', pasar_por:'convertir', entregar_a:'res' }] }),
-  'armame una planilla de notas con promedio': J({ id:'planilla_notas', nombre:'📊 Planilla de notas', atomos:['superficie','campo','lista','texto','estadistica'],
+  'armame una planilla de puntajes con promedio': J({ id:'planilla_notas', nombre:'📊 Planilla de notas', atomos:['superficie','campo','lista','texto','estadistica'],
     pantalla:[{ id:'nota', atomo:'campo', props:{ placeholder:'Alumno y nota, ej.: Ana 8' } }, { id:'notas', atomo:'lista', props:{} }, { id:'promedio', atomo:'texto', props:{} }],
     enlaces:[{ cuando:'nota.enter', tomar:'nota', entregar_a:'notas', metodo:'agregar', limpiar:true }, { cuando:'notas.cambia', tomar:'notas', pasar_por:'estadistica', entregar_a:'promedio' }] }),
   'armame un contador de personas': J({ id:'contador_personas', nombre:'🔢 Contador de personas', atomos:['superficie','contador'], pantalla:[{ id:'gente', atomo:'contador', props:{ rotulo:'personas', minimo:0 } }], enlaces:[] }),
@@ -110,28 +112,28 @@ async function abrirSinRed(browser, archivo){
   console.log('\n━━━ 2) ⭐ AUTOENSAMBLE EN VIVO: 7 herramientas que nadie escribió ━━━');
   const autoAntes = log.auto.length;
   // 2.1 asistencia
-  r = await decir(p, 'armame una lista de asistencia', 2600);
-  t('«armame una lista de asistencia» → ⭐ la armó sola, validada', /⭐ No tenía una receta/.test(r) && /validados pieza por pieza/.test(r) && await p.locator(H('auto_lista_asistencia')).count() === 1, r.slice(0, 260));
+  r = await decir(p, 'armame una lista de invitados', 2600);
+  t('«armame una lista de invitados» → ⭐ la armó sola, validada', /⭐ No tenía una receta/.test(r) && /validados pieza por pieza/.test(r) && await p.locator(H('auto_lista_invitados')).count() === 1, r.slice(0, 260));
   t('  el motor recibió el catálogo de fichas (con estadistica, cronometro, convertir) y nada del armador como pieza', /- estadistica \[lógica\]/.test(log.sys || '') && /- cronometro \[pantalla\]/.test(log.sys || '') && !/- armador \[/.test(log.sys || '') && !/- exportar \[/.test(log.sys || ''));
-  const A = H('auto_lista_asistencia');
+  const A = H('auto_lista_invitados');
   for (const n of ['Ana', 'Juan', 'Luz']) await escribirEn(p, A + ' input[type=text]', n);
   await p.click(A + ' input[aria-label="marcar Ana"]'); await p.click(A + ' input[aria-label="marcar Luz"]'); await p.waitForTimeout(150);
   v = await txt(p, A + ' [role="status"]');
   t('  USADA: 3 alumnos, marco Ana y Luz → «✔ 2 de 3 marcados (faltan 1)» (lo cuenta el código)', /✔ 2 de 3 marcados \(faltan 1\)/.test(v), v);
   // reuso: «guardala» → desarmar → se vuelve a armar SIN el motor
   r = await decir(p, 'guardala', 900);
-  t('  «guardala» → guarda la receta en este dispositivo', /Guardé la receta de «✅ Lista de asistencia»/.test(r), r.slice(0, 200));
+  t('  «guardala» → guarda la receta en este dispositivo', /Guardé la receta de «✅ Lista de invitados»/.test(r), r.slice(0, 200));
   // 💾 de una autoensamblada, sin red
   const bj2 = await bajar(p, A).catch(() => null);
-  if (bj2){ const o = await abrirSinRed(h.browser, bj2.dst), q = o.p, S = H('auto_lista_asistencia');
+  if (bj2){ const o = await abrirSinRed(h.browser, bj2.dst), q = o.p, S = H('auto_lista_invitados');
     for (const n of ['Sol', 'Teo']) { await q.fill(S + ' input[type=text]', n); await q.press(S + ' input[type=text]', 'Enter'); }
     await q.click(S + ' input[aria-label="marcar Teo"]'); await q.waitForTimeout(100);
     t('  💾 la autoensamblada también: bajada y sin red → «✔ 1 de 2 marcados»', /✔ 1 de 2 marcados/.test(await txt(q, S + ' [role="status"]')) && o.red.length === 0, o.red);
     await o.ctx.close(); } else t('  💾 la autoensamblada también se baja', false);
   await decir(p, 'cerrá la herramienta', 700);
   const nAuto = log.auto.length;
-  r = await decir(p, 'armame una lista de asistencia', 2200);
-  t('  reuso: pedida de nuevo, se arma con la receta guardada SIN preguntarle al motor', /la que guardaste/.test(r) && log.auto.length === nAuto && await p.locator(H('auto_lista_asistencia')).count() === 1, { r: r.slice(0, 160), auto: log.auto.length - nAuto });
+  r = await decir(p, 'armame una lista de invitados', 2200);
+  t('  reuso: pedida de nuevo, se arma con la receta guardada SIN preguntarle al motor', /la que guardaste/.test(r) && log.auto.length === nAuto && await p.locator(H('auto_lista_invitados')).count() === 1, { r: r.slice(0, 160), auto: log.auto.length - nAuto });
   // 2.2 cronómetro (el motor olvidó «superficie»: la app la agrega; lo demás lo valida)
   r = await decir(p, 'armame un cronómetro para la clase', 2600);
   const K = H('auto_cronometro_clase');
@@ -139,7 +141,7 @@ async function abrirSinRed(browser, archivo){
   await p.click(K + ' [data-crono="iniciar"]'); await p.waitForTimeout(1300); await p.click(K + ' [data-crono="vuelta"]'); await p.waitForTimeout(150);
   v = await txt(p, K + ' [data-crono="visor"]'); const vu = await p.locator(K + ' li').count();
   t('  USADO: arranca, corre más de 1 s y «⏱ vuelta» anota la vuelta en la lista', /^00:0[1-9],\d$/.test(v) && vu === 1, { v, vu });
-  t('  y la anterior se desarmó (una por vez)', await p.locator(H('auto_lista_asistencia')).count() === 0);
+  t('  y la anterior se desarmó (una por vez)', await p.locator(H('auto_lista_invitados')).count() === 0);
   // 2.3 conversor (el motor metió «superficie» en la pantalla: se saca)
   r = await decir(p, 'armame un conversor de unidades', 2600);
   const V = H('auto_conversor');
@@ -149,9 +151,9 @@ async function abrirSinRed(browser, archivo){
   await escribirEn(p, V + ' input', '30 °C a °F'); v = await txt(p, V + ' [role="status"]');
   t('  «30 °C a °F» → 86 °F; y «2 kg a km» → no adivina', v === '30 °C = 86 °F' && /miden? |no se pasa/.test(await (async () => { await escribirEn(p, V + ' input', '2 kg a km'); return txt(p, V + ' [role="status"]'); })()), v);
   // 2.4 planilla con promedio
-  r = await decir(p, 'armame una planilla de notas con promedio', 2600);
+  r = await decir(p, 'armame una planilla de puntajes con promedio', 2600);
   const N = H('auto_planilla_notas');
-  t('«armame una planilla de notas con promedio» → ⭐ armada', /⭐/.test(r) && await p.locator(N).count() === 1, r.slice(0, 200));
+  t('«armame una planilla de puntajes con promedio» → ⭐ armada', /⭐/.test(r) && await p.locator(N).count() === 1, r.slice(0, 200));
   for (const n of ['Ana 8', 'Juan 6,5', 'Luz 9']) await escribirEn(p, N + ' input', n);
   v = await txt(p, N + ' [role="status"]');
   t('  USADA: Ana 8, Juan 6,5, Luz 9 → «promedio 7,83 · mín 6,5 · máx 9»', /promedio 7,83 · mín 6,5 · máx 9/.test(v), v);
